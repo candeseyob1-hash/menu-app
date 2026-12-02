@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nourish & Keep — Botanical Nutrition, Food Storage & Cycle Wellness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#2D6A4F',
+              light: '#357A5B',
+              dark: '#1E4A36',
+            },
+            mint: {
+              DEFAULT: '#E6F4EE',
+              hover: '#D5ECE2',
+            },
+            parchment: '#F5F2EB',
+            crimson: {
+              DEFAULT: '#9B1B30',
+              light: '#FCECEF',
+              dark: '#7A1324',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F2EB;
+      color: #1F2933;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: 'Fraunces', serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F2EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5D8CF;
+      border-radius: 9999px;
+    }
+    .tab-fade {
+      animation: fadeSlide 0.25s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .produce-pin {
+      touch-action: none;
+      user-select: none;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+    }
+    .produce-pin.dragging {
+      transition: none;
+      transform: scale(1.12);
+      z-index: 30;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-12">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2DDD2] shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-forest flex items-center justify-center shadow-sm relative overflow-hidden">
+          <!-- Botanical Leaf + Crimson Flower Emblem -->
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+            <path d="M18 30C18 20 11 13 6 11C6 19 11 26 18 30Z" fill="#A7D7C5"/>
+            <path d="M18 30C18 19 25 12 31 10C31 19 25 26 18 30Z" fill="#E6F4EE"/>
+            <circle cx="18" cy="11" r="4.5" fill="#9B1B30"/>
+            <circle cx="14.5" cy="13.5" r="3.2" fill="#B82940"/>
+            <circle cx="21.5" cy="13.5" r="3.2" fill="#B82940"/>
+            <circle cx="18" cy="12" r="1.8" fill="#FDE047"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold text-forest leading-tight tracking-tight">Nourish &amp; Keep</h1>
+          <p class="text-[11px] sm:text-xs text-gray-500 font-medium">Smart Home Kitchen, Expiry Tracker &amp; Meal Planner</p>
+        </div>
+      </div>
+
+      <!-- Desktop Top Navigation Tabs -->
+      <nav class="hidden md:flex items-center bg-parchment p-1.5 rounded-2xl border border-[#E2DDD2]" aria-label="Primary Navigation">
+        <button onclick="switchTab('storage')" id="desk-tab-storage" class="desk-tab px-3.5 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 bg-forest text-white shadow-sm">
+          <span>🧊</span> Kitchen Areas
+        </button>
+        <button onclick="switchTab('expiry')" id="desk-tab-expiry" class="desk-tab px-3.5 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-gray-700 hover:bg-mint">
+          <span>📅</span> Expiry &amp; Restock
+        </button>
+        <button onclick="switchTab('meals')" id="desk-tab-meals" class="desk-tab px-3.5 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-gray-700 hover:bg-mint">
+          <span>🥗</span> Meal &amp; Cravings
+        </button>
+        <button onclick="switchTab('cycle')" id="desk-tab-cycle" class="desk-tab px-3.5 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-gray-700 hover:bg-mint">
+          <span>💧</span> Health &amp; Cycle
+        </button>
+        <button onclick="switchTab('calendar')" id="desk-tab-calendar" class="desk-tab px-3.5 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-gray-700 hover:bg-mint">
+          <span>🗓️</span> Meal Calendar
+        </button>
+      </nav>
+
+      <!-- Active Health Mode Pill -->
+      <div class="flex items-center gap-2">
+        <button onclick="switchTab('cycle')" id="header-mode-badge" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-mint text-forest border border-forest/20 flex items-center gap-1.5 hover:opacity-90 transition">
+          <span id="header-mode-dot" class="w-2 h-2 rounded-full bg-forest"></span>
+          <span id="header-mode-text">General Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Message Banner (No alert() used anywhere) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 pt-5">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: CAMERA FRIDGE/CUPBOARD VISUAL REARRANGE & AREAS    -->
+    <!-- ========================================================= -->
+    <section id="view-storage" class="tab-view tab-fade space-y-6">
+      <!-- Top Action & Plain-English Explanation Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint text-forest text-xs font-semibold">
+            <span>📸 Camera Kitchen Backdrop &amp; Visual Rearranger</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-gray-900">Fridge &amp; Cupboard Photo Organiser</h2>
+          <p class="text-sm text-gray-600 max-w-2xl">
+            Snap a photo of your real fridge or cupboard with your phone camera (or pick a backdrop), place small produce icons over your shelves, and tap <strong>Rearrange Over Photo</strong> to see exactly how to move items so your food stays fresh longer.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button onclick="openCameraBackdropModal()" class="px-4 py-3 rounded-2xl bg-mint hover:bg-mint-hover text-forest font-semibold text-sm flex items-center gap-2 transition border border-forest/15">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+            Snap Fridge / Cupboard Photo
+          </button>
+          <button onclick="rearrangePinsOverPhoto()" class="px-5 py-3 rounded-2xl bg-forest hover:bg-forest-light text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+            <span>✨</span> Rearrange Over Photo
+          </button>
+        </div>
+      </div>
+
+      <!-- Saved Kitchen Areas Bar (Switch between saved fridge/cupboard snapshots + add new area) -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-[#E6E1D6] space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-gray-900 text-sm flex items-center gap-2">
+              <span>🏠</span> Saved Kitchen Areas (Tap to Switch &amp; Look Back)
+            </h3>
+            <p class="text-xs text-gray-500">Save your Main Fridge, Dark Pantry Cupboard, or Countertop Bowl separately to track what needs moving between areas.</p>
+          </div>
+          <button onclick="openNewAreaModal()" class="px-3.5 py-2 rounded-xl bg-parchment hover:bg-mint text-forest font-semibold text-xs border border-[#DCD6C8] transition self-start sm:self-auto">
+            + Save New Area
+          </button>
+        </div>
+
+        <div id="saved-areas-tabs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Plain-English Cross-Area & Shelf Advice Banner -->
+      <div id="storage-warnings-box" class="space-y-2.5"></div>
+
+      <!-- Interactive Photo Backdrop Canvas with Movable Mini Produce Symbols -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 8 Cols: Camera Backdrop + Overlaid Produce Symbols -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-[#D2DFD9] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="active-area-title" class="font-display font-bold text-lg text-forest">Main Fridge — Photo Overlay</h3>
+              <p class="text-xs text-gray-500">Drag any produce icon onto the shelves in your photo, or tap <strong>Rearrange Over Photo</strong> for automatic placement.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="saveCurrentAreaSnapshot()" class="px-3 py-1.5 rounded-xl bg-mint text-forest text-xs font-bold hover:bg-mint-hover transition">
+                💾 Save Layout
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Backdrop Container -->
+          <div id="photo-backdrop-stage" class="relative w-full h-[380px] sm:h-[430px] rounded-2xl overflow-hidden border-2 border-[#C5D8CF] bg-[#EAF2EE] select-none">
+            <!-- Rendered SVG or Captured Camera Image Backdrop -->
+            <div id="backdrop-image-layer" class="absolute inset-0 w-full h-full"></div>
+
+            <!-- Subtle Shelf Guide Labels -->
+            <div id="shelf-guide-overlays" class="absolute inset-0 pointer-events-none"></div>
+
+            <!-- Draggable Mini Produce Symbols Layer -->
+            <div id="produce-pins-layer" class="absolute inset-0"></div>
+          </div>
+
+          <!-- Add Produce Icon to Active Photo Backdrop -->
+          <div class="pt-1">
+            <p class="text-xs font-semibold text-gray-600 mb-2">Tap to place a produce icon onto this area's photo:</p>
+            <div id="produce-stamp-palette" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Plain-English Move Guide & Items in This Area -->
+        <div class="lg:col-span-4 flex flex-col gap-5">
+          <!-- Step-by-Step Plain-English Move Instructions -->
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-[#E6E1D6] space-y-3">
+            <h3 class="font-display font-bold text-lg text-gray-900 flex items-center gap-2">
+              <span>📋</span> Simple Storage Tips
+            </h3>
+            <div id="plain-move-instructions" class="space-y-2.5 text-xs"></div>
+          </div>
+
+          <!-- Items Saved in Current Area -->
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-[#E6E1D6] flex-1 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm text-gray-900">Items in This Area</h3>
+              <span id="area-item-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-mint text-forest">0 items</span>
+            </div>
+            <div id="area-items-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: EXPIRY DATE SCANNER & RESTOCK CALENDAR             -->
+    <!-- ========================================================= -->
+    <section id="view-expiry" class="tab-view hidden tab-fade space-y-6">
+      <!-- Top Header & Scan Expiry Button -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-light text-crimson text-xs font-semibold">
+            <span>📅 Use-By Tracker &amp; Smart Shopping List</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-gray-900">Expiry Date Calendar &amp; Grocery Restock</h2>
+          <p class="text-sm text-gray-600 max-w-2xl">
+            Scan or log use-by dates on your food packages. See at a glance what is going bad soon and what has already run out so you can restock easily at the shop.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button onclick="openExpiryScannerModal()" class="px-5 py-3 rounded-2xl bg-forest hover:bg-forest-light text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+            Scan Expiry Date on Label
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Manual Expiry Logger -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-[#E6E1D6]">
+        <h3 class="font-bold text-sm text-gray-900 mb-3">+ Quick Log Food Expiry Date</h3>
+        <form onsubmit="handleAddExpiryItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Food / Product Name</label>
+            <input type="text" id="exp-item-name" required placeholder="e.g., Semi-Skimmed Milk, Chicken, Berries..." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment/70 border border-[#DCD6C8] text-sm focus:outline-none focus:border-forest" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Use-By / Best Before Date</label>
+            <input type="date" id="exp-item-date" required value="2026-12-04" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment/70 border border-[#DCD6C8] text-sm focus:outline-none focus:border-forest" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Stock Status</label>
+            <select id="exp-item-status" class="w-full px-3 py-2.5 rounded-xl bg-parchment/70 border border-[#DCD6C8] text-sm focus:outline-none focus:border-forest">
+              <option value="in_stock">In Stock (Full / Half)</option>
+              <option value="low">Running Low (Almost Empty)</option>
+              <option value="out">Out of Stock (Need to Buy)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-forest hover:bg-forest-light text-white font-semibold text-sm transition">
+              Save Date
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Expiry Calendar & Grocery Restock Split View -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 7 Cols: Visual Expiry Calendar Timeline -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 shadow-sm border border-[#E6E1D6] space-y-4">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <h3 class="font-display text-xl font-bold text-gray-900">Upcoming Expiry Calendar</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-parchment text-gray-700">Today: Wed 2 Dec</span>
+          </div>
+
+          <div id="expiry-calendar-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Right 5 Cols: Out-of-Stock & Going-Bad Grocery Restock List -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 shadow-sm border-2 border-[#E6D5D8] space-y-4">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+              <h3 class="font-display text-xl font-bold text-crimson">🛒 Grocery Store Restock List</h3>
+              <p class="text-xs text-gray-500">Auto-built from items that ran out or expire within 48 hrs</p>
+            </div>
+            <button onclick="copyRestockList()" class="px-3 py-1.5 rounded-xl bg-crimson-light text-crimson text-xs font-bold hover:bg-crimson/15 transition">
+              Copy List
+            </button>
+          </div>
+
+          <div id="restock-shopping-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: PERSONALISED MEAL PLANNER & RECIPE ARCHIVE         -->
+    <!-- ========================================================= -->
+    <section id="view-meals" class="tab-view hidden tab-fade space-y-6">
+      <!-- Planner Filter Dashboard -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint text-forest text-xs font-semibold mb-1">
+              <span>🇬🇧 NHS Eatwell &amp; 🇺🇸 WIC Public Domain Recipes</span>
+            </div>
+            <h2 class="font-display text-2xl font-bold text-gray-900">Personalised Meal &amp; Cravings Planner</h2>
+          </div>
+
+          <!-- Language Auto-Translate & Optional Pregnancy Guide Button -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-1.5 bg-parchment px-3 py-2 rounded-2xl border border-[#DFD8C8]">
+              <span class="text-sm">🌐</span>
+              <label for="recipe-lang" class="text-xs font-semibold text-gray-600">Language:</label>
+              <select id="recipe-lang" onchange="changeRecipeLanguage(this.value)" class="bg-transparent text-xs font-bold text-forest focus:outline-none">
+                <option value="en">English (UK/US)</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="ar">العربية</option>
+                <option value="hi">हिन्दी</option>
+              </select>
+            </div>
+
+            <button id="preg-guide-btn" onclick="openPregnancyGuideModal()" class="hidden px-4 py-2.5 rounded-2xl bg-crimson-light hover:bg-crimson/15 text-crimson font-semibold text-xs items-center gap-1.5 border border-crimson/20 transition">
+              <span>🛡️</span> Pregnancy Safe vs. Avoid Guide
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Health / Life Stage Mode (Can turn Pregnancy & Cycle OFF for men/general users) -->
+          <div class="p-3.5 rounded-2xl bg-parchment/60 border border-[#E5DEC9]">
+            <label class="block text-xs font-bold text-gray-700 mb-1.5">1. Nutrition &amp; Cycle Mode</label>
+            <select id="health-mode-select" onchange="setHealthMode(this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-[#D6CFC0] text-xs font-semibold text-gray-800 focus:outline-none focus:border-forest">
+              <option value="off">🥗 Standard / Male / Cycle Off (Balanced)</option>
+              <option value="menstrual">🌺 Cycle: Menstrual Stage</option>
+              <option value="follicular">🌱 Cycle: Follicular Stage</option>
+              <option value="ovulatory">☀️ Cycle: Ovulatory Stage</option>
+              <option value="luteal">🌙 Cycle: Luteal Stage</option>
+              <option value="pregnancy">🤰 Pregnancy Mode (NHS Safety Guard)</option>
+              <option value="early_years">🧸 Family &amp; Kids (0–5 yrs Safe)</option>
+            </select>
+            <p id="mode-helper-text" class="text-[11px] text-forest mt-1.5 font-medium">
+              Balanced everyday meals for men, women &amp; families. Period &amp; pregnancy filters are turned off.
+            </p>
+          </div>
+
+          <!-- Craving Selector -->
+          <div class="p-3.5 rounded-2xl bg-parchment/60 border border-[#E5DEC9]">
+            <label class="block text-xs font-bold text-gray-700 mb-1.5">2. What Are You Craving?</label>
+            <div class="flex flex-wrap gap-1.5" id="craving-pills">
+              <button type="button" onclick="setCravingFilter('all')" data-craving="all" class="craving-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-forest text-white">All</button>
+              <button type="button" onclick="setCravingFilter('sweet')" data-craving="sweet" class="craving-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200">🍓 Sweet</button>
+              <button type="button" onclick="setCravingFilter('savoury')" data-craving="savoury" class="craving-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200">🧀 Savoury</button>
+              <button type="button" onclick="setCravingFilter('crunchy')" data-craving="crunchy" class="craving-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200">🥨 Crunchy</button>
+              <button type="button" onclick="setCravingFilter('warm')" data-craving="warm" class="craving-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200">🍲 Comforting</button>
+              <button type="button" onclick="setCravingFilter('fresh')" data-craving="fresh" class="craving-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200">🥒 Fresh</button>
+            </div>
+          </div>
+
+          <!-- Portions & Max Prep Time -->
+          <div class="p-3.5 rounded-2xl bg-parchment/60 border border-[#E5DEC9] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-gray-700">3. People Eating</label>
+              <div class="flex items-center gap-2 bg-white px-2.5 py-1 rounded-xl border border-gray-200">
+                <button type="button" onclick="adjustServings(-1)" class="w-6 h-6 rounded-lg bg-mint text-forest font-bold text-sm flex items-center justify-center">−</button>
+                <span id="servings-display" class="text-sm font-bold text-gray-900 w-4 text-center">2</span>
+                <button type="button" onclick="adjustServings(1)" class="w-6 h-6 rounded-lg bg-mint text-forest font-bold text-sm flex items-center justify-center">+</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-bold text-gray-700">Max Prep Time</span>
+                <span id="max-time-label" class="font-bold text-forest">35 mins</span>
+              </div>
+              <input type="range" id="max-time-slider" min="5" max="45" step="5" value="35" oninput="updateMaxTime(this.value)" class="w-full accent-[#2D6A4F]" />
+            </div>
+          </div>
+
+          <!-- Eat Time & Start Cooking Reminder -->
+          <div class="p-3.5 rounded-2xl bg-mint/60 border border-forest/20 flex flex-col justify-between">
+            <div>
+              <label for="target-eat-time" class="block text-xs font-bold text-forest mb-1">4. When Do You Want to Eat?</label>
+              <input type="time" id="target-eat-time" value="19:00" onchange="renderRecipes()" class="w-full px-3 py-1.5 rounded-xl bg-white border border-forest/25 text-sm font-bold text-gray-900 focus:outline-none" />
+            </div>
+            <p class="text-[11px] text-forest font-medium mt-2">
+              ⏰ Shows exact <strong>"Start cooking at HH:MM"</strong> alerts on every recipe.
+            </p>
+          </div>
+        </div>
+
+        <!-- Synced Kitchen Ingredients Bar + Favourites Filter -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-gray-100">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold text-gray-700">🧊 In Your Kitchen Areas:</span>
+            <div id="active-fridge-tags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-parchment px-3 py-1.5 rounded-xl border border-[#DFD8C8]">
+            <input type="checkbox" id="favourites-only-toggle" onchange="renderRecipes()" class="rounded accent-[#9B1B30]" />
+            <span class="text-xs font-bold text-gray-800">❤️ Saved Favourites Only</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Optional Pregnancy Banner (Hidden when Pregnancy Mode is OFF) -->
+      <div id="pregnancy-guardrail-banner" class="hidden bg-crimson-light border border-crimson/25 rounded-3xl p-4 sm:p-5 flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">🛡️</span>
+          <div>
+            <h3 class="font-bold text-crimson text-sm">Pregnancy Food Safety Mode Active</h3>
+            <p class="text-xs text-gray-700 mt-0.5">
+              Unpasteurised soft mould cheeses, pâté/liver, raw shellfish, cold cured meats, and high-mercury fish are filtered out or safely adapted.
+            </p>
+          </div>
+        </div>
+        <button onclick="openPregnancyGuideModal()" class="px-4 py-2 rounded-xl bg-crimson text-white text-xs font-semibold shrink-0 hover:bg-crimson-dark transition">
+          Safe vs. Avoid List
+        </button>
+      </div>
+
+      <!-- Recipe Cards Grid with Small Illustrated Recipe Images -->
+      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: HEALTH, HYDRATION (CUPS + ML) & OPTIONAL CYCLE     -->
+    <!-- ========================================================= -->
+    <section id="view-cycle" class="tab-view hidden tab-fade space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 7 Cols: Mode Switcher + Direct Cycle Stage Buttons -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] space-y-5">
+          <div class="flex items-center justify-between gap-3 border-b border-gray-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-mint flex items-center justify-center shrink-0 text-2xl">
+                🌿
+              </div>
+              <div>
+                <h2 class="font-display text-2xl font-bold text-gray-900">Personal Health &amp; Cycle Settings</h2>
+                <p class="text-xs text-gray-500">Turn cycle/pregnancy features Off anytime, or tap your current stage directly</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Master Toggle: Off (Men / General) vs Cycle Tracking vs Pregnancy Mode -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-2">Choose Your Profile Mode:</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="selectMasterWellnessMode('off')" id="master-btn-off" class="p-3.5 rounded-2xl border-2 border-forest bg-mint text-forest text-left transition">
+                <span class="text-base block mb-0.5">🥗</span>
+                <span class="text-xs font-bold block">Off (Standard / Male)</span>
+                <span class="text-[11px] opacity-80">General nutrition &amp; fitness</span>
+              </button>
+              <button type="button" onclick="selectMasterWellnessMode('cycle')" id="master-btn-cycle" class="p-3.5 rounded-2xl border border-gray-200 bg-parchment/50 text-gray-700 text-left transition">
+                <span class="text-base block mb-0.5">🌺</span>
+                <span class="text-xs font-bold block">Period Cycle Mode</span>
+                <span class="text-[11px] opacity-80">Tap your stage for recipes</span>
+              </button>
+              <button type="button" onclick="selectMasterWellnessMode('pregnancy')" id="master-btn-pregnancy" class="p-3.5 rounded-2xl border border-gray-200 bg-parchment/50 text-gray-700 text-left transition">
+                <span class="text-base block mb-0.5">🤰</span>
+                <span class="text-xs font-bold block">Pregnancy Mode</span>
+                <span class="text-[11px] opacity-80">NHS safety &amp; nutrient care</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Direct Cycle Stage Tap Selector (Shown ONLY when Period Cycle Mode is ON; no date-guessing math!) -->
+          <div id="direct-cycle-stage-panel" class="hidden space-y-4 pt-2 border-t border-gray-100">
+            <div>
+              <label class="block text-xs font-bold text-crimson mb-1">Tap Your Current Cycle Stage (Updates Recipes Immediately):</label>
+              <p class="text-[11px] text-gray-500 mb-2.5">No automatic date guessing — simply tap whichever stage you are in right now.</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="setDirectCycleStage('menstrual')" id="stage-btn-menstrual" class="stage-btn p-3 rounded-2xl border-2 border-crimson bg-crimson-light text-crimson text-left transition">
+                  <span class="text-base block mb-0.5">🌺</span>
+                  <span class="text-xs font-bold block">Menstrual</span>
+                  <span class="text-[10px] opacity-80">Iron &amp; Vit C boost</span>
+                </button>
+                <button type="button" onclick="setDirectCycleStage('follicular')" id="stage-btn-follicular" class="stage-btn p-3 rounded-2xl border border-gray-200 bg-parchment/50 text-gray-700 text-left transition">
+                  <span class="text-base block mb-0.5">🌱</span>
+                  <span class="text-xs font-bold block">Follicular</span>
+                  <span class="text-[10px] opacity-80">Fresh greens &amp; energy</span>
+                </button>
+                <button type="button" onclick="setDirectCycleStage('ovulatory')" id="stage-btn-ovulatory" class="stage-btn p-3 rounded-2xl border border-gray-200 bg-parchment/50 text-gray-700 text-left transition">
+                  <span class="text-base block mb-0.5">☀️</span>
+                  <span class="text-xs font-bold block">Ovulatory</span>
+                  <span class="text-[10px] opacity-80">Light fibre &amp; protein</span>
+                </button>
+                <button type="button" onclick="setDirectCycleStage('luteal')" id="stage-btn-luteal" class="stage-btn p-3 rounded-2xl border border-gray-200 bg-parchment/50 text-gray-700 text-left transition">
+                  <span class="text-base block mb-0.5">🌙</span>
+                  <span class="text-xs font-bold block">Luteal</span>
+                  <span class="text-[10px] opacity-80">Complex carbs &amp; B6</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Guidance Card -->
+          <div id="cycle-nutrient-card" class="p-4 rounded-2xl bg-mint/60 border border-forest/20 space-y-1.5"></div>
+
+          <!-- Daily Craving & Symptom Check-in -->
+          <form onsubmit="logCycleEntry(event)" class="space-y-3 pt-1">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Today's Food Craving or Energy Note</label>
+              <select id="cycle-craving-input" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-[#DCD6C8] text-sm">
+                <option value="Balanced Energy & High Protein">Balanced Energy &amp; High Protein</option>
+                <option value="Sweet & Fruity (Berries, Banana, Yoghurt)">Sweet &amp; Fruity (Berries, Banana, Yoghurt)</option>
+                <option value="Savoury & Iron-Rich (Beans, Greens, Eggs)">Savoury &amp; Iron-Rich (Beans, Greens, Eggs)</option>
+                <option value="Warm & Comforting (Jacket Potato, Pasta)">Warm &amp; Comforting (Jacket Potato, Pasta)</option>
+                <option value="Crunchy & Salty (Roasted Chickpeas, Peanut Noodles)">Crunchy &amp; Salty (Roasted Chickpeas, Peanut Noodles)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="submit" class="px-5 py-2.5 rounded-2xl bg-forest hover:bg-forest-light text-white font-semibold text-xs transition shadow-sm">
+                Save Check-In &amp; Show Matching Recipes
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right 5 Cols: Hydration Tracker (Cups + ml side-by-side) & Optional Caffeine Guard -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- Hydration Card -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-xl font-bold text-forest">Daily Water Intake</h3>
+                <p class="text-xs text-gray-500">Goal: <strong>8 Cups (2,000ml)</strong> per day</p>
+              </div>
+              <span id="water-count-badge" class="px-3 py-1 rounded-full bg-mint text-forest font-bold text-xs sm:text-sm">
+                6 Cups (1,500ml)
+              </span>
+            </div>
+
+            <!-- Interactive 8 Cups Grid showing BOTH Cups and ml -->
+            <div id="water-glasses-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-1"></div>
+
+            <!-- Quick-Add Buttons in Cups + ml -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button type="button" onclick="adjustWater(-1)" class="py-2.5 px-2 rounded-xl bg-parchment text-gray-700 font-semibold text-xs hover:bg-gray-200 transition">
+                − 1 Cup (250ml)
+              </button>
+              <button type="button" onclick="adjustWater(1)" class="py-2.5 px-2 rounded-xl bg-forest hover:bg-forest-light text-white font-semibold text-xs transition">
+                + 1 Cup (250ml)
+              </button>
+              <button type="button" onclick="adjustWater(2)" class="py-2.5 px-2 rounded-xl bg-mint hover:bg-mint-hover text-forest font-bold text-xs border border-forest/20 transition">
+                + 2 Cups (500ml)
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Caffeine Tracker -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-xl font-bold text-gray-900">Daily Caffeine Tracker</h3>
+                <p id="caffeine-subtext" class="text-xs text-gray-500">Recommended general limit: <strong>400mg / day</strong></p>
+              </div>
+              <span id="caffeine-badge" class="px-3 py-1 rounded-full bg-mint text-forest font-bold text-sm">100 / 400 mg</span>
+            </div>
+
+            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden border border-gray-200">
+              <div id="caffeine-bar" class="h-full bg-forest transition-all duration-300" style="width: 25%"></div>
+            </div>
+            <p id="caffeine-warning" class="text-xs text-gray-600">
+              Within comfortable daily range.
+            </p>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="addCaffeine(75, 'Cup of Tea (75mg)')" class="p-2 rounded-xl bg-parchment hover:bg-mint text-xs font-semibold text-gray-800 border border-[#E2DDD2] transition">+ Tea (75mg)</button>
+              <button type="button" onclick="addCaffeine(100, 'Coffee (100mg)')" class="p-2 rounded-xl bg-parchment hover:bg-mint text-xs font-semibold text-gray-800 border border-[#E2DDD2] transition">+ Coffee (100mg)</button>
+              <button type="button" onclick="resetCaffeine()" class="p-2 rounded-xl bg-white hover:bg-gray-100 text-xs font-semibold text-gray-500 border border-gray-200 transition">Reset Day</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: FULL MONTHLY MEAL CALENDAR (PAST GREYED vs FUTURE) -->
+    <!-- ========================================================= -->
+    <section id="view-calendar" class="tab-view hidden tab-fade space-y-6">
+      <!-- Top Banner -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint text-forest text-xs font-semibold mb-1">
+            <span>🗓️ Past History &amp; Future Meal Forecast</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-gray-900">Meal Log &amp; Prep Forecast Calendar</h2>
+          <p class="text-sm text-gray-600">
+            Review past meals (shaded in soft grey) alongside today's log and upcoming planned meals, or export a clinician summary.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 shrink-0 no-print">
+          <button onclick="toggleFullMonthCalendar()" id="toggle-month-btn" class="px-4 py-3 rounded-2xl bg-forest hover:bg-forest-light text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+            <span>📅</span> <span id="toggle-month-btn-text">Hide Full Month Grid</span>
+          </button>
+          <button onclick="openDoctorSummaryModal()" class="px-4 py-3 rounded-2xl bg-parchment hover:bg-mint text-gray-800 font-semibold text-sm flex items-center gap-2 border border-[#DCD6C8] transition">
+            <span>📋</span> Export Summary
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Monthly Calendar View (Past Days Greyed Out vs Today & Future Meals Bright) -->
+      <div id="full-month-calendar-card" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-3">
+          <div>
+            <h3 class="font-display text-xl font-bold text-gray-900">December 2026 — Full Meal Calendar</h3>
+            <p class="text-xs text-gray-500">Tap any day cell to view or schedule meals. Past dates have a soft grey cover to separate history from upcoming plans.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 text-gray-500">
+              <span class="w-3.5 h-3.5 rounded bg-stone-200 border border-stone-300 inline-block"></span> Past Meals (Greyed)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-crimson">
+              <span class="w-3.5 h-3.5 rounded bg-crimson-light border border-crimson inline-block"></span> Today (2 Dec)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-forest">
+              <span class="w-3.5 h-3.5 rounded bg-mint border border-forest/40 inline-block"></span> Planned Future Meals
+            </span>
+          </div>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+
+        <!-- 35-Day Monthly Calendar Grid -->
+        <div id="full-month-grid" class="grid grid-cols-2 sm:grid-cols-7 gap-2"></div>
+      </div>
+
+      <!-- Recent & Upcoming Meal Cards Feed -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#E6E1D6] space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-display text-xl font-bold text-gray-900">Recent &amp; Upcoming Meal Timeline</h3>
+          <span class="text-xs text-gray-500">Log any recipe from "Meal &amp; Cravings" to add it automatically</span>
+        </div>
+
+        <div id="calendar-days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E2DDD2] px-1.5 py-1.5 flex justify-around items-center shadow-lg no-print" aria-label="Mobile Navigation">
+    <button onclick="switchTab('storage')" id="mob-tab-storage" class="mob-tab flex flex-col items-center py-1.5 px-2.5 rounded-xl text-forest font-bold text-[10px]">
+      <span class="text-base">🧊</span>
+      <span>Kitchen</span>
+    </button>
+    <button onclick="switchTab('expiry')" id="mob-tab-expiry" class="mob-tab flex flex-col items-center py-1.5 px-2.5 rounded-xl text-gray-500 font-medium text-[10px]">
+      <span class="text-base">📅</span>
+      <span>Expiry</span>
+    </button>
+    <button onclick="switchTab('meals')" id="mob-tab-meals" class="mob-tab flex flex-col items-center py-1.5 px-2.5 rounded-xl text-gray-500 font-medium text-[10px]">
+      <span class="text-base">🥗</span>
+      <span>Meals</span>
+    </button>
+    <button onclick="switchTab('cycle')" id="mob-tab-cycle" class="mob-tab flex flex-col items-center py-1.5 px-2.5 rounded-xl text-gray-500 font-medium text-[10px]">
+      <span class="text-base">💧</span>
+      <span>Health</span>
+    </button>
+    <button onclick="switchTab('calendar')" id="mob-tab-calendar" class="mob-tab flex flex-col items-center py-1.5 px-2.5 rounded-xl text-gray-500 font-medium text-[10px]">
+      <span class="text-base">🗓️</span>
+      <span>Calendar</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- UNIVERSAL MODAL BACKDROP                                  -->
+  <!-- ========================================================= -->
+  <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="modal-content" onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E6E1D6] p-5 sm:p-6 relative">
+      <!-- Dynamic Modal Inner HTML -->
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CUSTOM PRODUCE & RECIPE THUMBNAIL SVG LIBRARY
+    // =========================================================================
+    const FOOD_SVGS = {
+      apple: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M16 9C16 6 18 4 21 4" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/><path d="M16 9C14 7 11 7 10 8" stroke="#40916C" stroke-width="2" stroke-linecap="round"/><path d="M16 11C12 9 7 11 7 17C7 23 11 28 16 27C21 28 25 23 25 17C25 11 20 9 16 11Z" fill="#D62828"/><circle cx="12" cy="15" r="1.5" fill="#FFCCD5" opacity="0.7"/></svg>`,
+      banana: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M7 22C13 24 22 20 25 9C26 14 23 24 14 26C10 27 7 25 7 22Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/><path d="M25 9L26 7" stroke="#713F12" stroke-width="2" stroke-linecap="round"/></svg>`,
+      tomato: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="9" fill="#E63946"/><path d="M16 9L13 6M16 9L19 6M16 9L12 11M16 9L20 11" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/></svg>`,
+      avocado: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M16 5C11 5 8 13 8 19C8 24 11.5 27 16 27C20.5 27 24 24 24 19C24 13 21 5 16 5Z" fill="#2D6A4F"/><path d="M16 8C12.5 8 10.5 14 10.5 19C10.5 22.5 13 24.5 16 24.5C19 24.5 21.5 22.5 21.5 19C21.5 14 19.5 8 16 8Z" fill="#B7E4C7"/><circle cx="16" cy="19.5" r="3.8" fill="#7F4F24"/></svg>`,
+      greens: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M16 27V12" stroke="#2D6A4F" stroke-width="2.2" stroke-linecap="round"/><path d="M16 22C10 21 7 16 9 10C14 10 16 14 16 22Z" fill="#40916C"/><path d="M16 19C22 18 25 13 23 7C18 7 16 11 16 19Z" fill="#52B788"/></svg>`,
+      carrot: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M21 11L9 25C8 26 6 24 7 23L21 11Z" fill="#F97316" stroke="#EA580C" stroke-width="2"/><path d="M21 11L24 6M21 11L26 9M21 11L22 5" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/></svg>`,
+      berries: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M16 10C11 10 9 14 10 19C11 23 14 26 16 26C18 26 21 23 22 19C23 14 21 10 16 10Z" fill="#9B1B30"/><path d="M12 10L16 7L20 10" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="16" r="1" fill="#FDE047"/><circle cx="18" cy="18" r="1" fill="#FDE047"/><circle cx="15" cy="21" r="1" fill="#FDE047"/></svg>`,
+      onion: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M16 6C16 9 9 12 9 19C9 24 12 27 16 27C20 27 23 24 23 19C23 12 16 9 16 6Z" fill="#D4A373" stroke="#9C6644" stroke-width="1.5"/><path d="M16 8V26" stroke="#BC8A5F" stroke-width="1"/></svg>`,
+      potato: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="17" rx="9" ry="6.5" transform="rotate(-15 16 17)" fill="#DDB892" stroke="#9C6644" stroke-width="1.5"/><circle cx="13" cy="16" r="1" fill="#7F5539"/><circle cx="19" cy="18" r="1" fill="#7F5539"/></svg>`,
+      egg: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M16 7C11.5 7 9 14 9 19.5C9 24 12 26.5 16 26.5C20 26.5 23 24 23 19.5C23 14 20.5 7 16 7Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/></svg>`,
+      meat: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M8 16C8 11 13 9 19 10C24 11 25 16 23 21C21 25 14 25 10 22C8 20.5 8 18 8 16Z" fill="#E11D48"/><circle cx="19" cy="15" r="2.5" fill="#FFE4E6"/></svg>`,
+      milk: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M11 11L13 7H19L21 11V25H11V11Z" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/><rect x="11" y="15" width="10" height="5" fill="#DBEAFE"/></svg>`,
+      pantry: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><rect x="9" y="8" width="14" height="17" rx="3" fill="#E9EDC9" stroke="#606C38" stroke-width="1.5"/><line x1="9" y1="13" x2="23" y2="13" stroke="#606C38" stroke-width="1.5"/></svg>`
+    };
+
+    // Illustrated Dish Thumbnails for Recipe Cards
+    const RECIPE_THUMBNAILS = {
+      'banana-pancakes': `<svg class="w-16 h-16 rounded-2xl shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FEF3C7"/><ellipse cx="32" cy="44" rx="22" ry="7" fill="#D97706"/><ellipse cx="32" cy="39" rx="21" ry="7" fill="#F59E0B"/><ellipse cx="32" cy="34" rx="20" ry="6.5" fill="#FBBF24"/><circle cx="26" cy="32" r="4" fill="#FEF08A" stroke="#CA8A04" stroke-width="1"/><circle cx="37" cy="33" r="4" fill="#FEF08A" stroke="#CA8A04" stroke-width="1"/><circle cx="32" cy="27" r="3.5" fill="#9B1B30"/></svg>`,
+      'kale-caesar-chickpeas': `<svg class="w-16 h-16 rounded-2xl shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#E6F4EE"/><path d="M14 34C14 45 22 50 32 50C42 50 50 45 50 34H14Z" fill="#2D6A4F"/><circle cx="24" cy="31" r="7" fill="#52B788"/><circle cx="34" cy="29" r="8" fill="#40916C"/><circle cx="42" cy="32" r="6" fill="#74C69D"/><circle cx="28" cy="33" r="2.5" fill="#F59E0B"/><circle cx="37" cy="33" r="2.5" fill="#F59E0B"/></svg>`,
+      'pasta-fresh-tomato': `<svg class="w-16 h-16 rounded-2xl shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FCECEF"/><path d="M14 36C14 46 22 50 32 50C42 50 50 46 50 36H14Z" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/><path d="M18 35C24 28 40 28 46 35" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/><path d="M21 33C27 26 37 26 43 33" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="31" r="5" fill="#DC2626"/><path d="M32 26C35 23 39 24 39 26" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/></svg>`,
+      'jacket-potato-tuna-sweetcorn': `<svg class="w-16 h-16 rounded-2xl shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#F5F2EB"/><ellipse cx="32" cy="38" rx="20" ry="12" fill="#B08968"/><ellipse cx="32" cy="35" rx="15" ry="7" fill="#FEF3C7"/><circle cx="28" cy="34" r="2" fill="#FACC15"/><circle cx="33" cy="35" r="2" fill="#FACC15"/><circle cx="37" cy="33" r="2" fill="#FACC15"/><circle cx="31" cy="32" r="2" fill="#F4A261"/></svg>`,
+      'tex-mex-tofu-scramble': `<svg class="w-16 h-16 rounded-2xl shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FEF9C3"/><rect x="16" y="34" width="32" height="14" rx="4" fill="#D97706"/><circle cx="25" cy="31" r="6" fill="#FACC15"/><circle cx="34" cy="30" r="7" fill="#FDE047"/><circle cx="41" cy="32" r="5" fill="#FACC15"/><circle cx="29" cy="28" r="2.5" fill="#DC2626"/><circle cx="37" cy="29" r="3" fill="#2D6A4F"/></svg>`,
+      'easy-peanut-noodles': `<svg class="w-16 h-16 rounded-2xl shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#FFEDD5"/><path d="M15 35C15 45 22 50 32 50C42 50 49 45 49 35H15Z" fill="#9B1B30"/><path d="M19 34C25 27 39 27 45 34" stroke="#D97706" stroke-width="4" stroke-linecap="round"/><path d="M26 26L34 33" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/><path d="M38 26L30 33" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      'green-julius-shake': `<svg class="w-16 h-16 rounded-2xl shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#E6F4EE"/><path d="M22 22H42L39 50H25L22 22Z" fill="#52B788"/><path d="M35 14L32 28" stroke="#9B1B30" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="22" r="3.5" fill="#9B1B30"/></svg>`,
+      'sheet-pan-chicken-sprouts': `<svg class="w-16 h-16 rounded-2xl shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#F3F4F6"/><rect x="12" y="18" width="40" height="28" rx="6" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5"/><ellipse cx="26" cy="31" rx="8" ry="5" fill="#D97706"/><circle cx="40" cy="27" r="4" fill="#40916C"/><circle cx="42" cy="36" r="4" fill="#52B788"/><circle cx="29" cy="39" r="4" fill="#FBBF24"/></svg>`
+    };
+
+    function getFoodSvg(iconKey) {
+      return FOOD_SVGS[iconKey] || FOOD_SVGS.pantry;
+    }
+
+    // =========================================================================
+    // 2. CAMERA BACKDROP + DRAGGABLE PRODUCE PINS + SAVED KITCHEN AREAS
+    //    (100% Plain, Everyday Home Language — Zero Chemistry Jargon)
+    // =========================================================================
+    const AREA_BACKDROPS = {
+      fridge: `
+        <svg class="w-full h-full" viewBox="0 0 800 450" preserveAspectRatio="none">
+          <rect width="800" height="450" fill="#F2F7F5"/>
+          <!-- Fridge Inner Walls -->
+          <rect x="16" y="12" width="530" height="426" rx="18" fill="#FFFFFF" stroke="#C5D8CF" stroke-width="4"/>
+          <!-- Shelves -->
+          <line x1="20" y1="115" x2="542" y2="115" stroke="#B7D6C8" stroke-width="6"/>
+          <line x1="20" y1="220" x2="542" y2="220" stroke="#B7D6C8" stroke-width="6"/>
+          <line x1="20" y1="330" x2="542" y2="330" stroke="#B7D6C8" stroke-width="6"/>
+          <!-- Crisper Drawers -->
+          <rect x="28" y="232" width="248" height="88" rx="10" fill="#E6F4EE" stroke="#95C5B0" stroke-width="2"/>
+          <rect x="286" y="232" width="248" height="88" rx="10" fill="#E6F4EE" stroke="#95C5B0" stroke-width="2"/>
+          <!-- Bottom Meat Zone -->
+          <rect x="28" y="340" width="506" height="88" rx="10" fill="#FCECEF" stroke="#E5B8C0" stroke-width="2"/>
+          <!-- Fridge Door Right Side -->
+          <rect x="562" y="12" width="222" height="426" rx="18" fill="#F8FAF9" stroke="#C5D8CF" stroke-width="4"/>
+          <line x1="566" y1="150" x2="780" y2="150" stroke="#CBD5E1" stroke-width="5"/>
+          <line x1="566" y1="290" x2="780" y2="290" stroke="#CBD5E1" stroke-width="5"/>
+        </svg>
+      `,
+      cupboard: `
+        <svg class="w-full h-full" viewBox="0 0 800 450" preserveAspectRatio="none">
+          <rect width="800" height="450" fill="#EAE3D2"/>
+          <rect x="24" y="18" width="752" height="414" rx="18" fill="#F5F2EB" stroke="#C8BFA8" stroke-width="5"/>
+          <!-- Wooden Shelves -->
+          <rect x="28" y="148" width="744" height="12" fill="#D5C7A9"/>
+          <rect x="28" y="288" width="744" height="12" fill="#D5C7A9"/>
+          <!-- Left & Right Baskets on Bottom Shelf -->
+          <rect x="46" y="314" width="330" height="104" rx="14" fill="#EFE9DA" stroke="#BCAE91" stroke-width="2" stroke-dasharray="6 4"/>
+          <rect x="416" y="314" width="338" height="104" rx="14" fill="#EFE9DA" stroke="#BCAE91" stroke-width="2" stroke-dasharray="6 4"/>
+        </svg>
+      `,
+      counter: `
+        <svg class="w-full h-full" viewBox="0 0 800 450" preserveAspectRatio="none">
+          <rect width="800" height="450" fill="#F7F4EC"/>
+          <!-- Kitchen Countertop Surface -->
+          <rect x="0" y="310" width="800" height="140" fill="#E5DEC9"/>
+          <!-- Fruit Bowl -->
+          <path d="M120 260C120 345 210 375 300 375C390 375 480 345 480 260H120Z" fill="#2D6A4F"/>
+          <!-- Ripening Tray Right -->
+          <rect x="520" y="275" width="230" height="85" rx="16" fill="#FFFFFF" stroke="#D6CFC0" stroke-width="3"/>
+        </svg>
+      `
+    };
+
+    const SHELF_GUIDES = {
+      fridge: `
+        <span class="absolute top-4 left-7 text-[10px] font-bold uppercase tracking-wider text-forest/70 bg-white/80 px-2 py-0.5 rounded">Top Shelf: Ready-to-Eat &amp; Apples</span>
+        <span class="absolute top-[124px] left-7 text-[10px] font-bold uppercase tracking-wider text-forest/70 bg-white/80 px-2 py-0.5 rounded">Middle Shelf: Eggs, Yoghurt &amp; Berries</span>
+        <span class="absolute top-[236px] left-8 text-[10px] font-bold uppercase tracking-wider text-forest bg-white/80 px-2 py-0.5 rounded">Crisper Drawers: Leafy Greens &amp; Carrots</span>
+        <span class="absolute top-[346px] left-8 text-[10px] font-bold uppercase tracking-wider text-crimson bg-white/85 px-2 py-0.5 rounded">Bottom Shelf: Raw Meat &amp; Fish (Drip-Safe)</span>
+        <span class="absolute top-4 right-8 text-[10px] font-bold uppercase tracking-wider text-gray-600 bg-white/80 px-2 py-0.5 rounded">Fridge Door: Milk &amp; Sauces</span>
+      `,
+      cupboard: `
+        <span class="absolute top-6 left-9 text-[10px] font-bold uppercase tracking-wider text-gray-700 bg-white/80 px-2 py-0.5 rounded">Top Shelf: Oats, Pasta &amp; Tins</span>
+        <span class="absolute top-[168px] left-9 text-[10px] font-bold uppercase tracking-wider text-gray-700 bg-white/80 px-2 py-0.5 rounded">Middle Shelf: Peanut Butter, Oils &amp; Bread</span>
+        <span class="absolute bottom-4 left-14 text-[10px] font-bold uppercase tracking-wider text-forest bg-white/80 px-2 py-0.5 rounded">Left Basket: Potatoes &amp; Sweet Potatoes</span>
+        <span class="absolute bottom-4 right-16 text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-white/80 px-2 py-0.5 rounded">Right Basket: Onions &amp; Garlic (Keep Apart!)</span>
+      `,
+      counter: `
+        <span class="absolute top-8 left-12 text-[11px] font-bold uppercase tracking-wider text-forest bg-white/85 px-2.5 py-1 rounded-full">Fruit Bowl: Bananas &amp; Oranges</span>
+        <span class="absolute top-8 right-12 text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-white/85 px-2.5 py-1 rounded-full">Ripening Tray: Tomatoes &amp; Avocados</span>
+      `
+    };
+
+    // Saved Kitchen Areas (Users can switch, save layouts, or add custom areas)
+    let savedKitchenAreas = [
+      {
+        id: 'main-fridge',
+        name: 'Main Fridge',
+        type: 'fridge',
+        photoDataUrl: null,
+        items: [
+          { id: 'p1', name: 'Baby Spinach', icon: 'greens', x: 24, y: 62, idealArea: 'main-fridge', idealX: 16, idealY: 62, tip: 'Keep in the crisper drawer away from apples so leaves stay crisp.' },
+          { id: 'p2', name: 'Red Apples', icon: 'apple', x: 32, y: 62, idealArea: 'main-fridge', idealX: 22, idealY: 13, tip: 'Move to the top shelf — apples ripen leafy greens faster if stored right beside them.' },
+          { id: 'p3', name: 'Potatoes', icon: 'potato', x: 44, y: 38, idealArea: 'dark-cupboard', idealX: 22, idealY: 78, tip: 'Take out of the fridge! Cold turns potato starch into sugar; store in the Dark Cupboard instead.' },
+          { id: 'p4', name: 'British Eggs', icon: 'egg', x: 82, y: 20, idealArea: 'main-fridge', idealX: 22, idealY: 36, tip: 'Move from the fridge door onto the middle shelf where temperature stays steady.' },
+          { id: 'p5', name: 'Chicken Breast', icon: 'meat', x: 24, y: 84, idealArea: 'main-fridge', idealX: 24, idealY: 84, tip: 'Well placed on the bottom shelf so juices cannot drip onto other food.' },
+          { id: 'p6', name: 'Strawberries', icon: 'berries', x: 45, y: 36, idealArea: 'main-fridge', idealX: 45, idealY: 36, tip: 'Keep unwashed on the middle shelf until just before eating.' },
+          { id: 'p7', name: 'Fresh Milk', icon: 'milk', x: 82, y: 45, idealArea: 'main-fridge', idealX: 82, idealY: 45, tip: 'Great in the fridge door for quick daily pouring.' }
+        ]
+      },
+      {
+        id: 'dark-cupboard',
+        name: 'Dark Pantry Cupboard',
+        type: 'cupboard',
+        photoDataUrl: null,
+        items: [
+          { id: 'c1', name: 'Red Onions', icon: 'onion', x: 24, y: 78, idealArea: 'dark-cupboard', idealX: 72, idealY: 78, tip: 'Move to the right-hand basket away from potatoes so neither softens or sprouts early.' },
+          { id: 'c2', name: 'Sweet Potatoes', icon: 'potato', x: 34, y: 78, idealArea: 'dark-cupboard', idealX: 24, idealY: 78, tip: 'Store in a cool, dark basket for 7+ days of freshness.' },
+          { id: 'c3', name: 'Rolled Oats & Tins', icon: 'pantry', x: 28, y: 18, idealArea: 'dark-cupboard', idealX: 28, idealY: 18, tip: 'Dry pantry staples stay fresh on the top shelf.' }
+        ]
+      },
+      {
+        id: 'counter-bowl',
+        name: 'Countertop Bowl',
+        type: 'counter',
+        photoDataUrl: null,
+        items: [
+          { id: 'b1', name: 'Bananas', icon: 'banana', x: 32, y: 54, idealArea: 'counter-bowl', idealX: 32, idealY: 54, tip: 'Best kept at room temperature on the counter rather than in the cold fridge.' },
+          { id: 'b2', name: 'Ripe Tomatoes', icon: 'tomato', x: 74, y: 65, idealArea: 'counter-bowl', idealX: 74, idealY: 65, tip: 'Keep on the ripening tray for best flavour (3–4 days).' },
+          { id: 'b3', name: 'Avocados', icon: 'avocado', x: 82, y: 65, idealArea: 'counter-bowl', idealX: 82, idealY: 65, tip: 'Ripen on the counter, then pop in the fridge once soft.' }
+        ]
+      }
+    ];
+
+    let activeAreaId = 'main-fridge';
+    let liveCameraStream = null;
+
+    const STAMP_PALETTE = [
+      { name: 'Apples', icon: 'apple', idealArea: 'main-fridge', idealX: 20, idealY: 14, tip: 'Keep on the top shelf away from leafy greens.' },
+      { name: 'Spinach / Greens', icon: 'greens', idealArea: 'main-fridge', idealX: 18, idealY: 62, tip: 'Store in the fridge crisper drawer for 5–6 days.' },
+      { name: 'Carrots', icon: 'carrot', idealArea: 'main-fridge', idealX: 44, idealY: 62, tip: 'Crisper drawer keeps carrots crunchy for a week.' },
+      { name: 'Berries', icon: 'berries', idealArea: 'main-fridge', idealX: 46, idealY: 36, tip: 'Keep on the middle shelf; wash right before eating.' },
+      { name: 'Eggs', icon: 'egg', idealArea: 'main-fridge', idealX: 22, idealY: 36, tip: 'Middle fridge shelf keeps eggs at a steady temperature.' },
+      { name: 'Raw Meat / Fish', icon: 'meat', idealArea: 'main-fridge', idealX: 26, idealY: 84, tip: 'Always keep on the bottom shelf.' },
+      { name: 'Potatoes', icon: 'potato', idealArea: 'dark-cupboard', idealX: 24, idealY: 78, tip: 'Keep out of the fridge — store in a cool dark cupboard.' },
+      { name: 'Onions / Garlic', icon: 'onion', idealArea: 'dark-cupboard', idealX: 72, idealY: 78, tip: 'Store in a cool dark cupboard, separated from potatoes.' },
+      { name: 'Bananas', icon: 'banana', idealArea: 'counter-bowl', idealX: 32, idealY: 54, tip: 'Ripens best on the countertop bowl.' },
+      { name: 'Tomatoes', icon: 'tomato', idealArea: 'counter-bowl', idealX: 74, idealY: 65, tip: 'Keep on the counter for 3–4 days.' }
+    ];
+
+    function getActiveArea() {
+      return savedKitchenAreas.find(a => a.id === activeAreaId) || savedKitchenAreas[0];
+    }
+
+    function renderStorage() {
+      const area = getActiveArea();
+
+      // 1. Render Saved Kitchen Area Selector Pills
+      const tabsEl = document.getElementById('saved-areas-tabs');
+      tabsEl.innerHTML = savedKitchenAreas.map(a => {
+        const isActive = a.id === area.id;
+        return `
+          <button type="button" onclick="switchKitchenArea('${a.id}')" class="px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-2 transition ${isActive ? 'bg-forest text-white shadow-xs' : 'bg-parchment text-gray-700 hover:bg-mint border border-[#DFD8C8]'}">
+            <span>${a.photoDataUrl ? '📸' : (a.type === 'cupboard' ? '🗄️' : a.type === 'counter' ? '🥣' : '🧊')}</span>
+            <span>${a.name}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-white text-gray-600'}">${a.items.length}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('active-area-title').textContent = `${area.name} — Photo & Produce Arrangement`;
+
+      // 2. Render Backdrop Image (User's Real Camera Photo OR Illustrated Kitchen Backdrop)
+      const bgLayer = document.getElementById('backdrop-image-layer');
+      const guidesLayer = document.getElementById('shelf-guide-overlays');
+      if (area.photoDataUrl) {
+        bgLayer.innerHTML = `<img src="${area.photoDataUrl}" alt="${area.name}" class="w-full h-full object-cover" />`;
+        guidesLayer.innerHTML = `<span class="absolute top-3 left-3 text-[11px] font-bold text-white bg-black/55 backdrop-blur-xs px-3 py-1 rounded-full">📸 Your ${area.name} Photo Backdrop</span>`;
+      } else {
+        bgLayer.innerHTML = AREA_BACKDROPS[area.type] || AREA_BACKDROPS.fridge;
+        guidesLayer.innerHTML = SHELF_GUIDES[area.type] || '';
+      }
+
+      // 3. Render Draggable Mini Produce Pins Over Backdrop
+      const pinsLayer = document.getElementById('produce-pins-layer');
+      pinsLayer.innerHTML = area.items.map(item => {
+        const needsCrossAreaMove = item.idealArea && item.idealArea !== area.id;
+        return `
+          <div
+            data-pin-id="${item.id}"
+            onpointerdown="startDragPin(event, '${item.id}')"
+            style="left: ${item.x}%; top: ${item.y}%; transform: translate(-50%, -50%);"
+            class="produce-pin absolute cursor-grab active:cursor-grabbing bg-white/95 backdrop-blur-xs rounded-2xl px-2.5 py-1.5 shadow-md border-2 ${needsCrossAreaMove ? 'border-amber-500' : 'border-forest/60'} flex items-center gap-1.5"
+            title="${item.tip}"
+          >
+            <div class="pointer-events-none shrink-0">${getFoodSvg(item.icon)}</div>
+            <div class="pointer-events-none leading-tight">
+              <span class="text-[11px] font-bold text-gray-900 block whitespace-nowrap">${item.name}</span>
+              ${needsCrossAreaMove ? `<span class="text-[9px] font-bold text-amber-700 block">Move area ↗</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 4. Cross-Area Move Alerts & Plain-English Tips
+      const crossAreaItems = area.items.filter(i => i.idealArea && i.idealArea !== area.id);
+      const warnBox = document.getElementById('storage-warnings-box');
+      let alertHtml = '';
+
+      if (crossAreaItems.length > 0) {
+        alertHtml += crossAreaItems.map(item => {
+          const targetArea = savedKitchenAreas.find(a => a.id === item.idealArea);
+          const targetName = targetArea ? targetArea.name : 'Dark Pantry Cupboard';
+          return `
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class="text-lg">🔄</span>
+                <div>
+                  <p class="font-bold text-xs sm:text-sm text-amber-950">Move "${item.name}" from ${area.name} → ${targetName}</p>
+                  <p class="text-xs text-amber-900/90 mt-0.5">${item.tip}</p>
+                </div>
+              </div>
+              <button onclick="moveItemToArea('${item.id}', '${item.idealArea}')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 transition">
+                Move to ${targetName}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Check Apples next to Greens in same area
+      const hasApples = area.items.some(i => i.icon === 'apple' || i.icon === 'banana');
+      const hasGreens = area.items.some(i => i.icon === 'greens');
+      if (hasApples && hasGreens) {
+        alertHtml += `
+          <div class="bg-mint border border-forest/25 rounded-2xl p-3.5 flex items-start gap-2.5 text-forest">
+            <span class="text-lg">💡</span>
+            <div>
+              <p class="font-bold text-xs sm:text-sm">Keep Apples &amp; Bananas Separate from Leafy Greens</p>
+              <p class="text-xs opacity-90">Apples and bananas make nearby spinach and salad leaves turn yellow faster. Tap <strong>Rearrange Over Photo</strong> to space them apart.</p>
+            </div>
+          </div>
+        `;
+      }
+      warnBox.innerHTML = alertHtml;
+
+      // 5. Render Plain-English Tips List & Area Item List
+      document.getElementById('plain-move-instructions').innerHTML = area.items.length === 0
+        ? `<p class="text-gray-500 italic">Tap a produce icon below the photo to place items onto this shelf.</p>`
+        : area.items.map(i => `
+          <div class="p-2.5 rounded-xl bg-parchment/70 border border-[#E5DEC9] flex items-start gap-2">
+            <div class="shrink-0 mt-0.5">${getFoodSvg(i.icon)}</div>
+            <div>
+              <p class="font-bold text-gray-900">${i.name}</p>
+              <p class="text-gray-600 leading-relaxed">${i.tip}</p>
+            </div>
+          </div>
+        `).join('');
+
+      document.getElementById('area-item-count').textContent = `${area.items.length} items`;
+      document.getElementById('area-items-list').innerHTML = area.items.map(i => `
+        <div class="flex items-center justify-between p-2 rounded-xl bg-parchment/50 border border-gray-200/80 text-xs">
+          <div class="flex items-center gap-2">
+            ${getFoodSvg(i.icon)}
+            <span class="font-bold text-gray-800">${i.name}</span>
+          </div>
+          <button onclick="removePinFromArea('${i.id}')" class="px-2 py-1 rounded-lg text-gray-500 hover:bg-crimson hover:text-white transition">Remove</button>
+        </div>
+      `).join('');
+
+      // 6. Render Stamp Palette
+      document.getElementById('produce-stamp-palette').innerHTML = STAMP_PALETTE.map((s, idx) => `
+        <button type="button" onclick="addStampToCurrentArea(${idx})" class="px-2.5 py-1.5 rounded-xl bg-parchment hover:bg-mint border border-[#DFD8C8] text-xs font-semibold text-gray-800 flex items-center gap-1.5 transition">
+          <span class="scale-75 -my-1">${getFoodSvg(s.icon)}</span>
+          <span>+ ${s.name}</span>
+        </button>
+      `).join('');
+
+      syncFridgeTagsToMealPlanner();
+    }
+
+    // Pointer Dragging for Produce Pins over the Fridge/Cupboard Backdrop
+    let activeDragPinId = null;
+    function startDragPin(e, pinId) {
+      activeDragPinId = pinId;
+      const pinEl = e.currentTarget;
+      pinEl.classList.add('dragging');
+      pinEl.setPointerCapture(e.pointerId);
+
+      const stage = document.getElementById('photo-backdrop-stage');
+      const rect = stage.getBoundingClientRect();
+
+      function onMove(ev) {
+        if (!activeDragPinId) return;
+        const pctX = Math.max(8, Math.min(92, ((ev.clientX - rect.left) / rect.width) * 100));
+        const pctY = Math.max(10, Math.min(90, ((ev.clientY - rect.top) / rect.height) * 100));
+        pinEl.style.left = `${pctX}%`;
+        pinEl.style.top = `${pctY}%`;
+
+        const area = getActiveArea();
+        const item = area.items.find(i => i.id === pinId);
+        if (item) {
+          item.x = Math.round(pctX);
+          item.y = Math.round(pctY);
+        }
+      }
+
+      function onUp() {
+        pinEl.classList.remove('dragging');
+        activeDragPinId = null;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      }
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    function rearrangePinsOverPhoto() {
+      const area = getActiveArea();
+      area.items.forEach((item, idx) => {
+        if (item.idealArea === area.id) {
+          item.x = item.idealX + (idx % 2 === 0 ? 0 : 6);
+          item.y = item.idealY;
+        } else {
+          // Place near top edge ready to move to another area
+          item.x = 76;
+          item.y = 16 + (idx * 8);
+        }
+      });
+      renderStorage();
+      showToast('✨ Rearranged produce symbols over your photo for longest freshness!');
+    }
+
+    function moveItemToArea(itemId, targetAreaId) {
+      const sourceArea = getActiveArea();
+      const idx = sourceArea.items.findIndex(i => i.id === itemId);
+      if (idx === -1) return;
+      const [movedItem] = sourceArea.items.splice(idx, 1);
+      const destArea = savedKitchenAreas.find(a => a.id === targetAreaId);
+      if (destArea) {
+        movedItem.x = movedItem.idealX || 30;
+        movedItem.y = movedItem.idealY || 50;
+        destArea.items.push(movedItem);
+        showToast(`Moved ${movedItem.name} to ${destArea.name}!`);
+      }
+      renderStorage();
+      renderRecipes();
+    }
+
+    function switchKitchenArea(areaId) {
+      activeAreaId = areaId;
+      renderStorage();
+    }
+
+    function addStampToCurrentArea(stampIdx) {
+      const stamp = STAMP_PALETTE[stampIdx];
+      const area = getActiveArea();
+      area.items.push({
+        id: 'pin-' + Date.now(),
+        name: stamp.name,
+        icon: stamp.icon,
+        x: 35 + Math.floor(Math.random() * 25),
+        y: 35 + Math.floor(Math.random() * 25),
+        idealArea: stamp.idealArea,
+        idealX: stamp.idealX,
+        idealY: stamp.idealY,
+        tip: stamp.tip
+      });
+      renderStorage();
+      renderRecipes();
+    }
+
+    function removePinFromArea(pinId) {
+      const area = getActiveArea();
+      area.items = area.items.filter(i => i.id !== pinId);
+      renderStorage();
+      renderRecipes();
+    }
+
+    function saveCurrentAreaSnapshot() {
+      const area = getActiveArea();
+      showToast(`💾 Saved "${area.name}" layout & photo backdrop!`);
+    }
+
+    // Real Device Camera Capture + File Upload Modal
+    function openCameraBackdropModal() {
+      const area = getActiveArea();
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-forest">📸 Capture ${area.name} Photo Backdrop</h3>
+            <button onclick="stopCameraAndClose()" class="w-8 h-8 rounded-full bg-parchment font-bold">✕</button>
+          </div>
+          <p class="text-xs text-gray-600">
+            Point your phone camera at your open fridge shelf or cupboard, snap a photo, and your produce icons will sit directly over your real shelves.
+          </p>
+
+          <!-- Live Camera Preview Frame -->
+          <div class="relative w-full h-56 rounded-2xl bg-gray-900 overflow-hidden flex items-center justify-center">
+            <video id="camera-video-feed" autoplay playsinline class="w-full h-full object-cover hidden"></video>
+            <div id="camera-placeholder-msg" class="text-center p-4 space-y-2">
+              <p class="text-white text-xs font-semibold">Camera preview appears here when started on HTTPS / phone</p>
+              <button type="button" onclick="startDeviceCamera()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-bold">
+                🎥 Open Phone / Device Camera
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="snap-photo-btn" onclick="captureCameraSnapshot()" class="hidden px-4 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold">
+              📸 Snap &amp; Use as Backdrop
+            </button>
+
+            <label class="px-4 py-2.5 rounded-xl bg-mint text-forest text-xs font-bold cursor-pointer hover:bg-mint-hover transition">
+              🖼️ Upload Photo from Gallery
+              <input type="file" accept="image/*" capture="environment" onchange="handleBackdropFileUpload(event)" class="hidden" />
+            </label>
+
+            <button type="button" onclick="resetToDefaultBackdrop()" class="px-3 py-2.5 rounded-xl bg-parchment text-gray-700 text-xs font-semibold">
+              Use Illustrated Shelves
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function startDeviceCamera() {
+      try {
+        const video = document.getElementById('camera-video-feed');
+        const placeholder = document.getElementById('camera-placeholder-msg');
+        const snapBtn = document.getElementById('snap-photo-btn');
+        liveCameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' },
+          audio: false
+        });
+        video.srcObject = liveCameraStream;
+        video.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        snapBtn.classList.remove('hidden');
+      } catch (err) {
+        showToast('Camera permission unavailable in preview — use "Upload Photo from Gallery" instead!');
+      }
+    }
+
+    function captureCameraSnapshot() {
+      const video = document.getElementById('camera-video-feed');
+      if (!video || !video.videoWidth) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      const area = getActiveArea();
+      area.photoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      stopCameraAndClose();
+      renderStorage();
+      showToast(`📸 Captured real backdrop photo for ${area.name}!`);
+    }
+
+    function handleBackdropFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const area = getActiveArea();
+        area.photoDataUrl = ev.target.result;
+        stopCameraAndClose();
+        renderStorage();
+        showToast(`🖼️ Loaded photo backdrop for ${area.name}!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetToDefaultBackdrop() {
+      const area = getActiveArea();
+      area.photoDataUrl = null;
+      stopCameraAndClose();
+      renderStorage();
+    }
+
+    function stopCameraAndClose() {
+      if (liveCameraStream) {
+        liveCameraStream.getTracks().forEach(t => t.stop());
+        liveCameraStream = null;
+      }
+      closeModal();
+    }
+
+    function openNewAreaModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-forest">+ Save a New Kitchen Storage Area</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-parchment font-bold">✕</button>
+          </div>
+          <form onsubmit="createNewKitchenArea(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Area Name</label>
+              <input type="text" id="new-area-name" required placeholder="e.g., Garage Fridge, Spice Rack, Vegetable Basket..." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-gray-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Storage Type</label>
+              <select id="new-area-type" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-gray-300 text-sm">
+                <option value="fridge">Fridge / Chiller</option>
+                <option value="cupboard">Cool Dark Cupboard / Pantry</option>
+                <option value="counter">Countertop / Fruit Bowl</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-forest text-white font-semibold text-sm">Create &amp; Open Area</button>
+          </form>
+        </div>
+      `);
+    }
+
+    function createNewKitchenArea(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-area-name').value.trim();
+      const type = document.getElementById('new-area-type').value;
+      if (!name) return;
+      const newId = 'area-' + Date.now();
+      savedKitchenAreas.push({ id: newId, name, type, photoDataUrl: null, items: [] });
+      activeAreaId = newId;
+      closeModal();
+      renderStorage();
+      showToast(`Created "${name}"! Snap a photo or place produce icons on it.`);
+    }
+
+    // =========================================================================
+    // 3. EXPIRY DATE SCANNER & SEPARATE EXPIRY / RESTOCK CALENDAR
+    // =========================================================================
+    let expiryInventory = [
+      { id: 101, name: 'Chicken Breast Fillets', expiryDate: '2026-12-03', daysUntil: 1, status: 'in_stock', icon: 'meat' },
+      { id: 102, name: 'Baby Spinach Bag', expiryDate: '2026-12-04', daysUntil: 2, status: 'low', icon: 'greens' },
+      { id: 103, name: 'Fresh Strawberries', expiryDate: '2026-12-04', daysUntil: 2, status: 'in_stock', icon: 'berries' },
+      { id: 104, name: 'Semi-Skimmed Milk (2L)', expiryDate: '2026-12-06', daysUntil: 4, status: 'low', icon: 'milk' },
+      { id: 105, name: 'British Red Lion Eggs (6 pack)', expiryDate: '2026-12-10', daysUntil: 8, status: 'in_stock', icon: 'egg' },
+      { id: 106, name: 'Wholemeal Bread Loaf', expiryDate: '2026-12-01', daysUntil: -1, status: 'out', icon: 'pantry' },
+      { id: 107, name: 'Ripe Bananas (Bunch)', expiryDate: '2026-12-02', daysUntil: 0, status: 'out', icon: 'banana' }
+    ];
+
+    function renderExpiryCalendar() {
+      const listEl = document.getElementById('expiry-calendar-list');
+      const sorted = [...expiryInventory].sort((a, b) => a.daysUntil - b.daysUntil);
+
+      listEl.innerHTML = sorted.map(item => {
+        let badgeClass = 'bg-mint text-forest';
+        let statusLabel = `Fresh (${item.daysUntil} days left)`;
+        if (item.status === 'out') {
+          badgeClass = 'bg-gray-200 text-gray-700';
+          statusLabel = 'Out of Stock (0 left)';
+        } else if (item.daysUntil < 0) {
+          badgeClass = 'bg-crimson text-white';
+          statusLabel = 'Expired — Discard & Restock';
+        } else if (item.daysUntil <= 2) {
+          badgeClass = 'bg-amber-100 text-amber-900 border border-amber-300';
+          statusLabel = item.daysUntil === 0 ? 'Expires Today!' : `Going Bad in ${item.daysUntil}d`;
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-parchment/60 border border-[#E5DEC9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0">${getFoodSvg(item.icon)}</div>
+              <div>
+                <p class="font-bold text-sm text-gray-900">${item.name}</p>
+                <p class="text-xs text-gray-500">Use-By Date: <strong>${item.expiryDate}</strong></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${statusLabel}</span>
+              ${item.status !== 'out' ? `<button onclick="markItemRunOut(${item.id})" class="px-2.5 py-1 rounded-xl bg-white hover:bg-crimson-light text-gray-600 hover:text-crimson border border-gray-200 text-[11px] font-semibold transition">Mark Ran Out</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Restock Shopping List (Items that ran out OR expire within 2 days)
+      const restockItems = expiryInventory.filter(i => i.status === 'out' || i.status === 'low' || i.daysUntil <= 2);
+      const restockEl = document.getElementById('restock-shopping-list');
+      restockEl.innerHTML = restockItems.length === 0
+        ? `<p class="text-xs text-gray-500 italic">Everything is stocked and fresh!</p>`
+        : restockItems.map(item => `
+          <div class="p-3 rounded-2xl bg-crimson-light/45 border border-crimson/15 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-xs text-gray-900">${item.name}</p>
+              <p class="text-[11px] text-crimson font-medium">
+                ${item.status === 'out' ? 'Ran out — add to basket' : item.status === 'low' ? 'Running low' : `Expires in ${Math.max(0, item.daysUntil)}d`}
+              </p>
+            </div>
+            <button onclick="restockItemDone(${item.id})" class="px-3 py-1.5 rounded-xl bg-forest text-white text-[11px] font-bold hover:bg-forest-light transition">
+              ✓ Bought
+            </button>
+          </div>
+        `).join('');
+    }
+
+    function handleAddExpiryItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('exp-item-name').value.trim();
+      const dateStr = document.getElementById('exp-item-date').value;
+      const status = document.getElementById('exp-item-status').value;
+      if (!name || !dateStr) return;
+
+      const today = new Date('2026-12-02');
+      const exp = new Date(dateStr);
+      const diffDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
+
+      expiryInventory.unshift({
+        id: Date.now(),
+        name,
+        expiryDate: dateStr,
+        daysUntil: diffDays,
+        status,
+        icon: 'pantry'
+      });
+      document.getElementById('exp-item-name').value = '';
+      renderExpiryCalendar();
+      showToast(`📅 Added "${name}" (${dateStr}) to Expiry Calendar!`);
+    }
+
+    function markItemRunOut(id) {
+      const item = expiryInventory.find(i => i.id === id);
+      if (item) {
+        item.status = 'out';
+        renderExpiryCalendar();
+        showToast(`🛒 Moved "${item.name}" to your Grocery Restock List!`);
+      }
+    }
+
+    function restockItemDone(id) {
+      const item = expiryInventory.find(i => i.id === id);
+      if (item) {
+        item.status = 'in_stock';
+        item.expiryDate = '2026-12-09';
+        item.daysUntil = 7;
+        renderExpiryCalendar();
+        showToast(`✅ Restocked "${item.name}" with fresh 7-day date!`);
+      }
+    }
+
+    function copyRestockList() {
+      const restockItems = expiryInventory.filter(i => i.status === 'out' || i.status === 'low' || i.daysUntil <= 2);
+      const text = 'Nourish & Keep Grocery Restock List:\n' + restockItems.map(i => `- ${i.name}`).join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('📋 Copied Grocery Restock List to clipboard!');
+    }
+
+    function openExpiryScannerModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-forest">📸 Scan Food Label Expiry Date</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-parchment font-bold">✕</button>
+          </div>
+          <p class="text-xs text-gray-600">
+            Snap a photo of a package's "Use By" stamp with your phone camera, or tap a quick label scan below:
+          </p>
+          <label class="block w-full p-4 rounded-2xl border-2 border-dashed border-forest/40 bg-mint/40 text-center cursor-pointer hover:bg-mint/70 transition">
+            <span class="text-2xl block mb-1">📷</span>
+            <span class="text-xs font-bold text-forest block">Open Camera to Scan Use-By Date</span>
+            <input type="file" accept="image/*" capture="environment" onchange="simulateLabelScanResult()" class="hidden" />
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button onclick="simulateLabelScanResult('Natural Greek Yoghurt', '2026-12-04', 2)" class="p-3 rounded-2xl bg-parchment hover:bg-mint text-left text-xs border border-gray-200">
+              <strong class="block text-gray-900">Scan Sample: Greek Yoghurt</strong>
+              <span class="text-gray-500">Reads Use-By: 04 Dec 2026 (2 days left)</span>
+            </button>
+            <button onclick="simulateLabelScanResult('Fresh Orange Juice', '2026-12-08', 6)" class="p-3 rounded-2xl bg-parchment hover:bg-mint text-left text-xs border border-gray-200">
+              <strong class="block text-gray-900">Scan Sample: Orange Juice</strong>
+              <span class="text-gray-500">Reads Use-By: 08 Dec 2026 (6 days left)</span>
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function simulateLabelScanResult(name = 'Scanned Fresh Salmon Fillets', date = '2026-12-03', days = 1) {
+      expiryInventory.unshift({
+        id: Date.now(),
+        name,
+        expiryDate: date,
+        daysUntil: days,
+        status: 'in_stock',
+        icon: 'meat'
+      });
+      closeModal();
+      renderExpiryCalendar();
+      showToast(`📅 Scanned "${name}" — Use-By ${date} added to Expiry Calendar!`);
+    }
+
+    // =========================================================================
+    // 4. PERSONALISED MEAL PLANNER (WITH THUMBNAIL IMAGES & OPTIONAL CYCLE)
+    // =========================================================================
+    const RECIPES = [
+      {
+        id: 'banana-pancakes',
+        source: 'WIC Healthy Starts',
+        prepMins: 15,
+        cravings: ['sweet', 'warm'],
+        phases: ['off', 'pregnancy', 'luteal', 'follicular', 'early_years'],
+        pregnancySafe: true,
+        safetyNote: 'Use British Red Lion stamped eggs or cook batter thoroughly until firm.',
+        icon: 'banana',
+        ingredients: [
+          { name: 'Ripe Banana', amount: 1, unit: 'medium' },
+          { name: 'British Red Lion Egg', amount: 1, unit: 'large' },
+          { name: 'Rolled Oats', amount: 40, unit: 'g' },
+          { name: 'Cinnamon & Berries', amount: 50, unit: 'g' }
+        ],
+        translations: {
+          en: { title: '2-Ingredient Oat & Banana Pancakes', desc: 'Naturally sweet, potassium- and fibre-rich pancakes made with mashed ripe banana, egg, and oats.', steps: ['Mash ripe banana in a bowl until smooth.', 'Whisk in egg and rolled oats.', 'Cook small spoonfuls in a lightly oiled pan for 2 mins each side until golden.'] },
+          es: { title: 'Panqueques de Plátano y Avena', desc: 'Panqueques naturalmente dulces ricos en fibra y potasio con plátano maduro, huevo y avena.', steps: ['Tritura el plátano maduro hasta obtener un puré.', 'Bate con el huevo y la avena.', 'Cocina en sartén antiadherente 2 min por lado.'] },
+          fr: { title: 'Pancakes Banane & Avoine', desc: 'Pancakes naturellement sucrés riches en fibres et potassium à la banane mûre, œuf et flocons d’avoine.', steps: ['Écrasez la banane mûre.', 'Mélangez avec l’œuf et l’avoine.', 'Faites cuire 2 min de chaque côté.'] },
+          ar: { title: 'بان كيك الموز والشوفان الصحي', desc: 'فطائر محلاة طبيعياً بالموز الناضج والشوفان والبيض الغني بالبروتين.', steps: ['اهرس الموز الناضج جيداً.', 'اخلطه مع البيض والشوفان.', 'اطهه في مقلاة غير لاصقة دقيقتين لكل جانب.'] },
+          hi: { title: 'केले और ओट्स के पैनकेक', desc: 'पके केले, ओट्स और अंडे से बने प्राकृतिक रूप से मीठे और फाइबर युक्त पैनकेक।', steps: ['पके केले को अच्छी तरह मैश करें।', 'अंडा और ओट्स मिलाकर फेंटें।', 'तवे पर दोनों तरफ सुनहरा होने तक पकाएं।'] }
+        }
+      },
+      {
+        id: 'kale-caesar-chickpeas',
+        source: 'WIC Nutrition Archive',
+        prepMins: 25,
+        cravings: ['crunchy', 'savoury', 'fresh'],
+        phases: ['off', 'menstrual', 'follicular', 'ovulatory', 'pregnancy', 'luteal'],
+        pregnancySafe: true,
+        safetyNote: 'Iron-rich leafy greens paired with lemon vitamin C and crunchy roasted chickpeas.',
+        icon: 'greens',
+        ingredients: [
+          { name: 'Kale or Baby Spinach', amount: 100, unit: 'g' },
+          { name: 'Tinned Chickpeas (drained)', amount: 120, unit: 'g' },
+          { name: 'Natural Pasteurised Yoghurt', amount: 2, unit: 'tbsp' },
+          { name: 'Lemon Juice & Garlic', amount: 1, unit: 'tsp' }
+        ],
+        translations: {
+          en: { title: 'Kale & Spinach Salad with Crunchy Roasted Chickpeas', desc: 'Iron- and folate-packed leafy greens paired with vitamin C lemon dressing for maximum iron absorption.', steps: ['Toss drained chickpeas with olive oil & smoked paprika; roast at 200°C for 18 mins until crunchy.', 'Massage washed kale/spinach with lemon juice and yoghurt-garlic dressing.', 'Top with crunchy chickpeas.'] },
+          es: { title: 'Ensalada de Kale con Garbanzos Crujientes', desc: 'Hojas verdes ricas en hierro y folato con garbanzos asados crujientes y aderezo de limón.', steps: ['Asa los garbanzos a 200°C durante 18 min.', 'Mezcla la espinaca con limón y yogur.', 'Sirve con los garbanzos crujientes.'] },
+          fr: { title: 'Salade Kale & Pois Chiches Croustillants', desc: 'Verdure riche en fer et folates avec pois chiches rôtis et sauce yaourt citronnée.', steps: ['Rôtissez les pois chiches 18 min à 200°C.', 'Massez le kale avec le citron et le yaourt.', 'Ajoutez les pois chiches grillés.'] },
+          ar: { title: 'سلطة السبانخ والكرنب مع الحمص المقرمش', desc: 'غنية بالحديد وحمض الفوليك مع عصير الليمون لتعزيز امتصاص الحديد.', steps: ['اشوِ الحمص في الفرن 18 دقيقة حتى يقرمش.', 'اخلط السبانخ مع الليمون والزبادي.', 'أضف الحمص المقرمش.'] },
+          hi: { title: 'पालक-केल सलाद और कुरकुरे भुने चने', desc: 'आयरन और फोलेट से भरपूर हरी पत्तेदार सब्ज़ियां और नींबू ड्रेसिंग के साथ कुरकुरे चने।', steps: ['छोले को 200°C पर 18 मिनट तक कुरकुरा भूनें।', 'पालक में नींबू और दही की ड्रेसिंग मिलाएं।', 'ऊपर से भुने चने डालें।'] }
+        }
+      },
+      {
+        id: 'pasta-fresh-tomato',
+        source: 'NHS Eatwell / Change4Life',
+        prepMins: 20,
+        cravings: ['warm', 'savoury'],
+        phases: ['off', 'pregnancy', 'luteal', 'ovulatory', 'early_years'],
+        pregnancySafe: true,
+        safetyNote: 'Quick 20-minute family dinner rich in slow-release wholewheat energy.',
+        icon: 'tomato',
+        ingredients: [
+          { name: 'Wholewheat Pasta', amount: 85, unit: 'g' },
+          { name: 'Ripe Tomatoes (chopped)', amount: 2, unit: 'medium' },
+          { name: 'Garlic & Red Onion', amount: 0.5, unit: 'bulb' },
+          { name: 'Fresh Basil & Olive Oil', amount: 1, unit: 'tbsp' }
+        ],
+        translations: {
+          en: { title: 'Wholewheat Pasta with Fresh Tomato & Basil Sauce', desc: 'Quick 20-minute family dinner using ripe countertop tomatoes, garlic, and wholewheat pasta.', steps: ['Boil wholewheat pasta according to pack instructions (10–12 mins).', 'Simmer chopped ripe tomatoes, garlic, and onion in olive oil for 10 mins.', 'Toss pasta with sauce and fresh torn basil.'] },
+          es: { title: 'Pasta Integral con Salsa de Tomate Fresco', desc: 'Cena rápida de 20 minutos con tomates maduros, ajo y pasta integral.', steps: ['Hierve la pasta integral 10-12 min.', 'Cocina los tomates picados con ajo 10 min.', 'Mezcla con albahaca fresca.'] },
+          fr: { title: 'Pâtes Complètes à la Sauce Tomate Fraîche', desc: 'Dîner rapide en 20 minutes aux tomates mûres, ail et basilic frais.', steps: ['Faites cuire les pâtes complètes 10-12 min.', 'Faites mijoter les tomates fraîches et l’ail 10 min.', 'Mélangez avec du basilic frais.'] },
+          ar: { title: 'باستا القمح الكامل بصلصة الطماطم الطازجة', desc: 'وجبة عشاء سريعة في 20 دقيقة بالطماطم الطازجة والثوم والريحان.', steps: ['اسلق باستا القمح الكامل 10 دقائق.', 'اطهِ الطماطم المفرومة مع الثوم وزيت الزيتون.', 'اخلط الباستا بالصلصة والريحان.'] },
+          hi: { title: 'ताज़े टमाटर की सॉस के साथ होल-व्हीट पास्ता', desc: 'पके टमाटर, लहसुन और तुलसी के साथ 20 मिनट में तैयार पौष्टिक भोजन।', steps: ['होल-व्हीट पास्ता को 10-12 मिनट उबालें।', 'कटे टमाटर और लहसुन को जैतून के तेल में पकाएं।', 'पास्ता और ताज़ी तुलसी मिलाएं।'] }
+        }
+      },
+      {
+        id: 'jacket-potato-tuna-sweetcorn',
+        source: 'NHS Eatwell Guide',
+        prepMins: 30,
+        cravings: ['warm', 'savoury'],
+        phases: ['off', 'pregnancy', 'menstrual', 'luteal', 'early_years'],
+        pregnancySafe: true,
+        safetyNote: 'Loaded with fibre, vitamin B6, and lean protein.',
+        icon: 'potato',
+        ingredients: [
+          { name: 'Baking Potato', amount: 1, unit: 'large' },
+          { name: 'Tinned Tuna in Spring Water', amount: 65, unit: 'g' },
+          { name: 'Sweetcorn (tinned/frozen)', amount: 40, unit: 'g' },
+          { name: 'Natural Yoghurt', amount: 1, unit: 'tbsp' }
+        ],
+        translations: {
+          en: { title: 'Filled Jacket Potato with Tuna & Sweetcorn', desc: 'Classic budget-friendly comfort meal loaded with fibre, vitamin B6, and lean protein.', steps: ['Prick potato and microwave 8–10 mins (or bake until fluffy inside).', 'Mix drained tuna, sweetcorn, black pepper, and natural yoghurt.', 'Split hot jacket potato and pile on the filling.'] },
+          es: { title: 'Patata Asada Rellena de Atún y Maíz', desc: 'Comida reconfortante rica en fibra, vitamina B6 y proteína magra.', steps: ['Cocina la patata hasta que esté tierna por dentro.', 'Mezcla el atún escurrido con maíz dulce y yogur.', 'Rellena la patata caliente.'] },
+          fr: { title: 'Pomme de Terre au Four Thon & Maïs', desc: 'Plat réconfortant riche en fibres, vitamine B6 et protéines maigres.', steps: ['Faites cuire la pomme de terre jusqu’à ce qu’elle soit tendre.', 'Mélangez le thon égoutté, le maïs et le yaourt.', 'Garnissez la pomme de terre chaude.'] },
+          ar: { title: 'بطاطس مشوية محشوة بالتونة والذرة', desc: 'وجبة دافئة غنية بالألياف وفيتامين B6 والبروتين.', steps: ['اشوِ البطاطس حتى تصبح طرية من الداخل.', 'اخلط التونة مع الذرة الحلوة والزبادي.', 'احشُ البطاطس الساخنة وقدمها.'] },
+          hi: { title: 'टूना और स्वीटकॉर्न भरा जैकेट आलू', desc: 'फाइबर, विटामिन B6 और लीन प्रोटीन से भरपूर आरामदायक भोजन।', steps: ['आलू को नरम होने तक बेक या माइक्रोवेव करें।', 'टूना, स्वीटकॉर्न और दही मिलाएं।', 'गरम आलू को बीच से काटकर भरावन भरें।'] }
+        }
+      },
+      {
+        id: 'tex-mex-tofu-scramble',
+        source: 'WIC Plant-Forward Kitchen',
+        prepMins: 15,
+        cravings: ['savoury', 'warm'],
+        phases: ['off', 'menstrual', 'follicular', 'ovulatory', 'pregnancy', 'early_years'],
+        pregnancySafe: true,
+        safetyNote: 'High-protein, iron-rich meal that uses up fresh spinach and tomatoes.',
+        icon: 'greens',
+        ingredients: [
+          { name: 'Firm Tofu (crumbled)', amount: 125, unit: 'g' },
+          { name: 'Baby Spinach', amount: 50, unit: 'g' },
+          { name: 'Ripe Tomato (diced)', amount: 1, unit: 'medium' },
+          { name: 'Turmeric, Cumin & Wholemeal Toast', amount: 1, unit: 'slice' }
+        ],
+        translations: {
+          en: { title: 'Tex-Mex Spinach & Tomato Tofu Scramble', desc: 'High-iron, protein-packed scramble cooked in 15 minutes to use up fresh spinach and tomatoes.', steps: ['Crumble firm tofu into a warm pan with olive oil, turmeric, and cumin.', 'Fold in diced tomatoes and baby spinach until wilted.', 'Serve on wholemeal toast.'] },
+          es: { title: 'Revuelto Tex-Mex de Tofu, Espinacas y Tomate', desc: 'Revuelto vegetal rico en hierro listo en 15 minutos.', steps: ['Desmenuza el tofu con cúrcuma y comino.', 'Añade tomates picados y espinacas.', 'Sirve sobre tostada integral.'] },
+          fr: { title: 'Brouillade Tex-Mex Tofu, Épinards & Tomates', desc: 'Plat végétal riche en fer prêt en 15 minutes.', steps: ['Émiettez le tofu avec curcuma et cumin.', 'Ajoutez tomates et épinards frais.', 'Servez sur pain complet grillé.'] },
+          ar: { title: 'توفو مخفوق على الطريقة المكسيكية بالسبانخ والطماطم', desc: 'وجبة نباتية غنية بالحديد جاهزة في 15 دقيقة.', steps: ['فتت التوفو في مقلاة مع الكركم والكمون.', 'أضف الطماطم والسبانخ حتى تذبل.', 'قدمه مع خبز القمح الكامل.'] },
+          hi: { title: 'पालक और टमाटर टोफू स्क्रैम्बल', desc: '15 मिनट में तैयार आयरन युक्त पौष्टिक नाश्ता।', steps: ['टोफू को हल्दी और जीरे के साथ पैन में भूनें।', 'कटे टमाटर और पालक डालकर पकाएं।', 'होल-व्हीट टोस्ट के साथ परोसें।'] }
+        }
+      },
+      {
+        id: 'easy-peanut-noodles',
+        source: 'WIC Quick Meals',
+        prepMins: 15,
+        cravings: ['crunchy', 'savoury', 'sweet'],
+        phases: ['off', 'luteal', 'follicular', 'early_years'],
+        pregnancySafe: true,
+        safetyNote: 'Great mix of wholegrain carbs, healthy fats, and crunchy carrots.',
+        icon: 'carrot',
+        ingredients: [
+          { name: 'Wholewheat Noodles', amount: 85, unit: 'g' },
+          { name: 'Smooth Peanut Butter', amount: 1.5, unit: 'tbsp' },
+          { name: 'Grated Carrots & Cucumber', amount: 60, unit: 'g' },
+          { name: 'Low-Salt Soy Sauce & Lime', amount: 1, unit: 'tsp' }
+        ],
+        translations: {
+          en: { title: 'Easy Crunchy Veggie Peanut Noodles', desc: 'Satisfies sweet-savoury cravings with wholegrain carbs, healthy fats, and crunchy carrots.', steps: ['Cook wholewheat noodles for 5–7 mins; drain.', 'Whisk peanut butter, warm water, lime juice, and low-salt soy sauce.', 'Toss noodles with sauce and crunchy grated carrots.'] },
+          es: { title: 'Fideos Integrales con Salsa de Cacahuete y Verduras', desc: 'Satisface antojos dulces y salados con zanahoria crujiente.', steps: ['Cocina los fideos 5-7 min.', 'Mezcla mantequilla de cacahuete con lima y salsa de soja baja en sal.', 'Mezcla con zanahoria rallada.'] },
+          fr: { title: 'Nouilles Complètes Sauce Cacahuète & Légumes Croquants', desc: 'Idéal pour les envies sucrées-salées avec carottes râpées croquantes.', steps: ['Faites cuire les nouilles 5-7 min.', 'Fouettez beurre de cacahuète, citron vert et soja.', 'Mélangez avec les carottes râpées.'] },
+          ar: { title: 'نودلز القمح الكامل بصلصة الفول السوداني والخضار المقرمشة', desc: 'وجبة سريعة تشبع الرغبة في المذاق الحلو والمالح مع الجزر المقرمش.', steps: ['اسلق النودلز 5 دقائق.', 'اخلط زبدة الفول السوداني مع الليمون وصلصة الصويا.', 'أضف الجزر المبشور المقرمش.'] },
+          hi: { title: 'क्रंची वेजी पीनट नूडल्स', desc: 'कुरकुरी गाजर और पीनट बटर सॉस के साथ स्वादिष्ट होल-व्हीट नूडल्स।', steps: ['नूडल्स को 5-7 मिनट उबालें।', 'पीनट बटर, नींबू और सोया सॉस फेंटें।', 'नूडल्स और कद्दूकस की हुई गाजर मिलाएं।'] }
+        }
+      },
+      {
+        id: 'green-julius-shake',
+        source: 'WIC Breakfast & Snacks',
+        prepMins: 5,
+        cravings: ['sweet', 'fresh'],
+        phases: ['off', 'pregnancy', 'menstrual', 'ovulatory', 'luteal', 'early_years'],
+        pregnancySafe: true,
+        safetyNote: 'Refreshing 5-minute energy and vitamin boost.',
+        icon: 'greens',
+        ingredients: [
+          { name: 'Washed Baby Spinach', amount: 40, unit: 'g' },
+          { name: 'Ripe Banana', amount: 1, unit: 'medium' },
+          { name: 'Strawberries', amount: 60, unit: 'g' },
+          { name: 'Milk or Fortified Oat Drink', amount: 150, unit: 'ml' }
+        ],
+        translations: {
+          en: { title: '5-Minute Berry & Spinach Green Smoothie', desc: 'Creamy, naturally sweet smoothie packed with vitamins, potassium, and calcium.', steps: ['Wash baby spinach and strawberries thoroughly.', 'Blend all ingredients with chilled milk until velvety smooth.', 'Serve immediately.'] },
+          es: { title: 'Batido Verde de Fresas, Plátano y Espinacas (5 min)', desc: 'Batido cremoso rico en ácido fólico, vitamina C y calcio.', steps: ['Lava bien las espinacas y fresas.', 'Licúa todos los ingredientes con leche.', 'Sirve frío.'] },
+          fr: { title: 'Smoothie Vert Fraise, Banane & Épinards (5 min)', desc: 'Smoothie onctueux riche en folates, vitamine C et calcium.', steps: ['Lavez soigneusement les épinards et les fraises.', 'Mixez tous les ingrédients avec du lait.', 'Servez aussitôt.'] },
+          ar: { title: 'سموثي السبانخ والفراولة والموز في 5 دقائق', desc: 'مشروب كريمي غني بحمض الفوليك وفيتامين C والكالسيوم.', steps: ['اغسل السبانخ والفراولة جيداً.', 'اخلط جميع المكونات مع الحليب.', 'قدمه فوراً.'] },
+          hi: { title: '5-मिनट पालक और स्ट्रॉबेरी ग्रीन स्मूदी', desc: 'फोलेट, विटामिन C और कैल्शियम से भरपूर ताज़ा और मीठी स्मूदी।', steps: ['पालक और स्ट्रॉबेरी को अच्छी तरह धो लें।', 'सभी सामग्री को दूध के साथ ब्लेंड करें।', 'तुरंत परोसें।'] }
+        }
+      },
+      {
+        id: 'sheet-pan-chicken-sprouts',
+        source: 'WIC Family Dinners',
+        prepMins: 35,
+        cravings: ['warm', 'savoury'],
+        phases: ['off', 'pregnancy', 'menstrual', 'follicular', 'early_years'],
+        pregnancySafe: true,
+        safetyNote: 'High-protein one-pan meal with roasted potatoes and green veg.',
+        icon: 'meat',
+        ingredients: [
+          { name: 'Chicken Breast (diced)', amount: 140, unit: 'g' },
+          { name: 'Baby Potatoes (halved)', amount: 150, unit: 'g' },
+          { name: 'Brussels Sprouts or Broccoli', amount: 100, unit: 'g' },
+          { name: 'Olive Oil, Garlic & Herbs', amount: 1, unit: 'tbsp' }
+        ],
+        translations: {
+          en: { title: 'One-Pan Roasted Chicken, Potatoes & Greens', desc: 'Zero-fuss sheet-pan dinner delivering lean protein, iron, and fibre with minimal washing up.', steps: ['Toss halved potatoes, sprouts/broccoli, and chicken pieces with olive oil, garlic, and herbs.', 'Roast at 200°C for 25–30 mins until chicken is piping hot with zero pinkness.', 'Serve warm.'] },
+          es: { title: 'Pollo Asado en Bandeja con Patatas y Verduras', desc: 'Cena completa en una sola bandeja con proteína magra y fibra.', steps: ['Mezcla pollo, patatas y verduras con aceite y ajo.', 'Hornea a 200°C 25-30 min hasta que el pollo esté bien cocido.', 'Sirve caliente.'] },
+          fr: { title: 'Poulet Rôti sur Plaque, Pommes de Terre & Légumes', desc: 'Dîner complet sur une seule plaque riche en protéines et fibres.', steps: ['Mélangez poulet, pommes de terre et légumes avec huile et ail.', 'Rôtissez à 200°C 25-30 min jusqu’à cuisson complète.', 'Servez chaud.'] },
+          ar: { title: 'صينية الدجاج المشوي بالبطاطس والخضار', desc: 'وجبة عشاء متكاملة في صينية واحدة غنية بالبروتين والألياف.', steps: ['تبل الدجاج والبطاطس والخضار بزيت الزيتون والثوم.', 'اشوها في الفرن على 200 درجة لمدة 25-30 دقيقة حتى ينضج الدجاج تماماً.', 'تقدم ساخنة.'] },
+          hi: { title: 'वन-पैन रोस्टेड चिकन, आलू और हरी सब्ज़ियां', desc: 'कम बर्तन और भरपूर प्रोटीन व फाइबर वाला संपूर्ण परिवार का भोजन।', steps: ['चिकन, आलू और ब्रोकली को जैतून के तेल और लहसुन में मिलाएं।', '200°C पर 25-30 मिनट तक अच्छी तरह पकने तक रोस्ट करें।', 'गरमागरम परोसें।'] }
+        }
+      }
+    ];
+
+    // Default to 'off' so men & general users start without cycle/pregnancy banners
+    let currentHealthMode = 'off';
+    let currentCraving = 'all';
+    let currentServings = 2;
+    let currentMaxTime = 35;
+    let currentLang = 'en';
+    let savedFavourites = new Set(['banana-pancakes', 'kale-caesar-chickpeas']);
+    let recipeReviews = {
+      'banana-pancakes': [{ rating: 5, text: 'Ready in 12 mins! Super easy breakfast.' }],
+      'kale-caesar-chickpeas': [{ rating: 5, text: 'Crunchy chickpeas completely cured my salty craving.' }]
+    };
+
+    function syncFridgeTagsToMealPlanner() {
+      const container = document.getElementById('active-fridge-tags');
+      const allItems = savedKitchenAreas.flatMap(a => a.items);
+      container.innerHTML = allItems.slice(0, 7).map(item => `
+        <span class="px-2.5 py-1 rounded-full bg-mint text-forest text-[11px] font-semibold">
+          ${item.name}
+        </span>
+      `).join('') + (allItems.length > 7 ? `<span class="text-[11px] text-gray-500 font-medium">+${allItems.length - 7} more</span>` : '');
+    }
+
+    function setHealthMode(mode) {
+      currentHealthMode = mode;
+      document.getElementById('health-mode-select').value = mode;
+
+      const modeLabels = {
+        off: { badge: 'General Mode', helper: 'Balanced everyday meals for men, women & families. Period & pregnancy filters are turned off.', isCrimson: false },
+        menstrual: { badge: 'Cycle: Menstrual', helper: 'Highlighting iron-rich greens, beans & vitamin C pairings based on your selected stage.', isCrimson: true },
+        follicular: { badge: 'Cycle: Follicular', helper: 'Highlighting fresh salads, lean proteins & energising wholegrains for your selected stage.', isCrimson: true },
+        ovulatory: { badge: 'Cycle: Ovulatory', helper: 'Highlighting light fibre-rich vegetables, smoothies & balanced meals for your selected stage.', isCrimson: true },
+        luteal: { badge: 'Cycle: Luteal', helper: 'Highlighting slow-release carbs, vitamin B6 & satisfying sweet-savoury options.', isCrimson: true },
+        pregnancy: { badge: 'Pregnancy Mode', helper: 'NHS Guardrail Active: Filters out raw/cured meats, soft mould cheeses & high-mercury fish.', isCrimson: true },
+        early_years: { badge: 'Family & Kids', helper: 'Low-salt, toddler-friendly meals suitable for the whole household.', isCrimson: false }
+      };
+
+      const info = modeLabels[mode] || modeLabels.off;
+      document.getElementById('header-mode-text').textContent = info.badge;
+      document.getElementById('mode-helper-text').textContent = info.helper;
+      document.getElementById('mode-helper-text').className = `text-[11px] mt-1.5 font-medium ${info.isCrimson ? 'text-crimson' : 'text-forest'}`;
+
+      const headerBadge = document.getElementById('header-mode-badge');
+      const headerDot = document.getElementById('header-mode-dot');
+      if (info.isCrimson) {
+        headerBadge.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-crimson-light text-crimson border border-crimson/20 flex items-center gap-1.5 hover:opacity-90 transition';
+        headerDot.className = 'w-2 h-2 rounded-full bg-crimson';
+      } else {
+        headerBadge.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-mint text-forest border border-forest/20 flex items-center gap-1.5 hover:opacity-90 transition';
+        headerDot.className = 'w-2 h-2 rounded-full bg-forest';
+      }
+
+      // Only show Pregnancy Banner & Safe Guide button when Pregnancy Mode is explicitly selected
+      const pregBanner = document.getElementById('pregnancy-guardrail-banner');
+      const pregGuideBtn = document.getElementById('preg-guide-btn');
+      if (mode === 'pregnancy') {
+        pregBanner.classList.remove('hidden');
+        pregBanner.classList.add('flex');
+        pregGuideBtn.classList.remove('hidden');
+        pregGuideBtn.classList.add('flex');
+      } else {
+        pregBanner.classList.add('hidden');
+        pregBanner.classList.remove('flex');
+        pregGuideBtn.classList.add('hidden');
+        pregGuideBtn.classList.remove('flex');
+      }
+
+      renderWaterAndCaffeine();
+      renderRecipes();
+    }
+
+    function setCravingFilter(craving) {
+      currentCraving = craving;
+      document.querySelectorAll('.craving-btn').forEach(btn => {
+        if (btn.dataset.craving === craving) {
+          btn.className = 'craving-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-forest text-white shadow-2xs';
+        } else {
+          btn.className = 'craving-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:bg-mint';
+        }
+      });
+      renderRecipes();
+    }
+
+    function adjustServings(delta) {
+      currentServings = Math.max(1, Math.min(10, currentServings + delta));
+      document.getElementById('servings-display').textContent = currentServings;
+      renderRecipes();
+    }
+
+    function updateMaxTime(val) {
+      currentMaxTime = parseInt(val, 10);
+      document.getElementById('max-time-label').textContent = `${currentMaxTime} mins`;
+      renderRecipes();
+    }
+
+    function changeRecipeLanguage(lang) {
+      currentLang = lang;
+      renderRecipes();
+      const names = { en: 'English', es: 'Español', fr: 'Français', ar: 'العربية', hi: 'हिन्दी' };
+      showToast(`🌐 Auto-translated recipes to ${names[lang]}`);
+    }
+
+    function calculateStartCookingTime(prepMins) {
+      const eatInput = document.getElementById('target-eat-time').value || '19:00';
+      const [h, m] = eatInput.split(':').map(Number);
+      let totalMins = h * 60 + m - prepMins;
+      if (totalMins < 0) totalMins += 24 * 60;
+      const startH = String(Math.floor(totalMins / 60)).padStart(2, '0');
+      const startM = String(totalMins % 60).padStart(2, '0');
+      return `${startH}:${startM}`;
+    }
+
+    function countFridgeMatches(recipe) {
+      const allItems = savedKitchenAreas.flatMap(a => a.items);
+      const fridgeWords = allItems.map(i => i.name.toLowerCase());
+      let matches = 0;
+      recipe.ingredients.forEach(ing => {
+        const words = ing.name.toLowerCase().split(/\W+/);
+        if (words.some(w => w.length > 3 && fridgeWords.some(fw => fw.includes(w)))) {
+          matches++;
+        }
+      });
+      return matches;
+    }
+
+    function renderRecipes() {
+      const grid = document.getElementById('recipes-grid');
+      const favOnly = document.getElementById('favourites-only-toggle').checked;
+
+      let filtered = RECIPES.filter(r => {
+        if (r.prepMins > currentMaxTime) return false;
+        if (currentCraving !== 'all' && !r.cravings.includes(currentCraving)) return false;
+        if (favOnly && !savedFavourites.has(r.id)) return false;
+        if (currentHealthMode === 'pregnancy' && !r.pregnancySafe) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const aScore = (a.phases.includes(currentHealthMode) ? 4 : 0) + countFridgeMatches(a);
+        const bScore = (b.phases.includes(currentHealthMode) ? 4 : 0) + countFridgeMatches(b);
+        return bScore - aScore;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-8 text-center border border-[#E6E1D6] space-y-2">
+            <p class="text-2xl">🍽️</p>
+            <p class="font-display font-bold text-lg text-gray-800">No exact recipe matches for these filters</p>
+            <p class="text-xs text-gray-500">Try increasing your max prep time slider or switching craving filter to "All".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => {
+        const t = r.translations[currentLang] || r.translations.en;
+        const isFav = savedFavourites.has(r.id);
+        const matches = countFridgeMatches(r);
+        const startAt = calculateStartCookingTime(r.prepMins);
+        const revs = recipeReviews[r.id] || [];
+        const avgRating = revs.length ? (revs.reduce((s, x) => s + x.rating, 0) / revs.length).toFixed(1) : '5.0';
+        const isStageMatch = currentHealthMode !== 'off' && r.phases.includes(currentHealthMode);
+
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-sm border border-[#E6E1D6] flex flex-col justify-between hover:border-forest/40 transition" dir="${currentLang === 'ar' ? 'rtl' : 'ltr'}">
+            <div class="space-y-3">
+              <!-- Top Badges & Heart -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-mint text-forest text-[11px] font-bold">
+                    ⏱️ ${r.prepMins}m • Start at ${startAt}
+                  </span>
+                  ${matches > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">🧊 ${matches} in kitchen</span>` : ''}
+                  ${isStageMatch ? `<span class="px-2.5 py-1 rounded-full bg-crimson-light text-crimson text-[10px] font-bold">★ Great for ${currentHealthMode}</span>` : ''}
+                </div>
+                <button onclick="toggleFavourite('${r.id}')" aria-label="Save recipe" class="w-9 h-9 rounded-full bg-parchment hover:bg-crimson-light flex items-center justify-center text-base transition shrink-0">
+                  ${isFav ? '❤️' : '🤍'}
+                </button>
+              </div>
+
+              <!-- Small Illustrated Recipe Thumbnail Image + Title -->
+              <div class="flex items-center gap-3.5">
+                ${RECIPE_THUMBNAILS[r.id] || `<div class="w-16 h-16 rounded-2xl bg-parchment flex items-center justify-center shrink-0">${getFoodSvg(r.icon)}</div>`}
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">${r.source}</span>
+                  <h3 class="font-display font-bold text-lg text-gray-900 leading-snug">${t.title}</h3>
+                </div>
+              </div>
+
+              <p class="text-xs text-gray-600 leading-relaxed">${t.desc}</p>
+
+              <!-- Scaled Ingredients Preview -->
+              <div class="p-3 rounded-2xl bg-parchment/70 border border-[#EAE4D5] space-y-1">
+                <p class="text-[11px] font-bold text-gray-700">Scaled for ${currentServings} ${currentServings === 1 ? 'person' : 'people'}:</p>
+                <ul class="text-xs text-gray-700 space-y-0.5">
+                  ${r.ingredients.map(ing => {
+                    const scaledAmt = Math.round(ing.amount * currentServings * 10) / 10;
+                    return `<li class="flex justify-between"><span>• ${ing.name}</span><span class="font-semibold text-forest">${scaledAmt} ${ing.unit}</span></li>`;
+                  }).join('')}
+                </ul>
+              </div>
+
+              <!-- Nutrition / Tip Note -->
+              <div class="p-2.5 rounded-xl bg-mint/60 text-[11px] text-forest">
+                <strong>🌿 Kitchen Note:</strong> ${r.safetyNote}
+              </div>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between gap-2">
+              <button onclick="openRecipeModal('${r.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-forest hover:bg-forest-light text-white text-xs font-semibold transition">
+                Steps &amp; Reviews (★ ${avgRating})
+              </button>
+              <button onclick="logMealToCalendar('${r.id}')" class="py-2.5 px-3 rounded-xl bg-parchment hover:bg-mint text-forest border border-forest/20 text-xs font-bold transition">
+                + Log Meal
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleFavourite(id) {
+      if (savedFavourites.has(id)) {
+        savedFavourites.delete(id);
+        showToast('Removed from saved favourites');
+      } else {
+        savedFavourites.add(id);
+        showToast('❤️ Saved to your favourite recipes!');
+      }
+      renderRecipes();
+    }
+
+    // =========================================================================
+    // 5. HEALTH, HYDRATION (CUPS + ML) & OPTIONAL DIRECT CYCLE STAGE
+    // =========================================================================
+    let masterWellnessMode = 'off'; // 'off' | 'cycle' | 'pregnancy'
+    let selectedDirectCycleStage = 'menstrual'; // 'menstrual' | 'follicular' | 'ovulatory' | 'luteal'
+    let waterCups = 6; // 1 Cup = 250ml
+    let dailyCaffeineMg = 100;
+
+    const WELLNESS_GUIDANCE = {
+      off: {
+        title: '🥗 Balanced Everyday Nutrition (Cycle & Pregnancy Modes Off)',
+        body: 'Focused on steady energy, lean protein, wholegrains, and 5-a-day fruit & veg for men, women, and families—with all period and pregnancy banners hidden.'
+      },
+      menstrual: {
+        title: '🌺 Menstrual Stage Selected — Iron & Vitamin C Focus',
+        body: 'Replenish iron by pairing leafy greens, beans, or lean meat with vitamin C (lemon juice, berries, peppers). Your Meal Planner is now prioritising iron-rich recipes.'
+      },
+      follicular: {
+        title: '🌱 Follicular Stage Selected — Fresh Fibre & Lean Protein',
+        body: 'Your Meal Planner is prioritising crisp salads, eggs, wholewheat grains, and colourful vegetables.'
+      },
+      ovulatory: {
+        title: '☀️ Ovulatory Stage Selected — Light & Energising Meals',
+        body: 'Your Meal Planner is highlighting refreshing smoothies, crunchy salads, and balanced wholegrain dishes.'
+      },
+      luteal: {
+        title: '🌙 Luteal Stage Selected — Complex Carbs & Craving Balance',
+        body: 'Your Meal Planner is prioritising jacket potatoes, oats, banana pancakes, and savoury peanut noodles.'
+      },
+      pregnancy: {
+        title: '🤰 Pregnancy Mode Active — Folate, Iron & Food Safety Guard',
+        body: 'Includes daily 400mcg folic acid & 10mcg vitamin D reminders, keeps caffeine under 200mg/day, and filters recipes for pregnancy food safety.'
+      }
+    };
+
+    function selectMasterWellnessMode(mode) {
+      masterWellnessMode = mode;
+
+      ['off', 'cycle', 'pregnancy'].forEach(m => {
+        const btn = document.getElementById(`master-btn-${m}`);
+        if (m === mode) {
+          btn.className = m === 'off'
+            ? 'p-3.5 rounded-2xl border-2 border-forest bg-mint text-forest text-left transition'
+            : 'p-3.5 rounded-2xl border-2 border-crimson bg-crimson-light text-crimson text-left transition';
+        } else {
+          btn.className = 'p-3.5 rounded-2xl border border-gray-200 bg-parchment/50 text-gray-700 text-left transition hover:bg-parchment';
+        }
+      });
+
+      const cyclePanel = document.getElementById('direct-cycle-stage-panel');
+      if (mode === 'cycle') {
+        cyclePanel.classList.remove('hidden');
+        setDirectCycleStage(selectedDirectCycleStage);
+      } else {
+        cyclePanel.classList.add('hidden');
+        setHealthMode(mode === 'pregnancy' ? 'pregnancy' : 'off');
+        renderGuidanceCard(mode);
+      }
+    }
+
+    function setDirectCycleStage(stage) {
+      selectedDirectCycleStage = stage;
+      ['menstrual', 'follicular', 'ovulatory', 'luteal'].forEach(s => {
+        const btn = document.getElementById(`stage-btn-${s}`);
+        if (btn) {
+          btn.className = s === stage
+            ? 'stage-btn p-3 rounded-2xl border-2 border-crimson bg-crimson-light text-crimson text-left transition shadow-2xs'
+            : 'stage-btn p-3 rounded-2xl border border-gray-200 bg-parchment/50 text-gray-700 text-left transition hover:bg-crimson-light/40';
+        }
+      });
+      setHealthMode(stage);
+      renderGuidanceCard(stage);
+    }
+
+    function renderGuidanceCard(key) {
+      const info = WELLNESS_GUIDANCE[key] || WELLNESS_GUIDANCE.off;
+      const isCrimson = key !== 'off';
+      const card = document.getElementById('cycle-nutrient-card');
+      card.className = `p-4 rounded-2xl space-y-1.5 border ${isCrimson ? 'bg-crimson-light/70 border-crimson/20' : 'bg-mint/60 border-forest/20'}`;
+      card.innerHTML = `
+        <p class="font-bold text-sm ${isCrimson ? 'text-crimson' : 'text-forest'}">${info.title}</p>
+        <p class="text-xs text-gray-800 leading-relaxed">${info.body}</p>
+      `;
+    }
+
+    function logCycleEntry(e) {
+      e.preventDefault();
+      const craving = document.getElementById('cycle-craving-input').value;
+      showToast(`✅ Saved check-in (${craving}) & updated Meal Planner!`);
+      switchTab('meals');
+    }
+
+    function renderWaterAndCaffeine() {
+      const totalMl = waterCups * 250;
+      document.getElementById('water-count-badge').textContent = `${waterCups} Cups (${totalMl.toLocaleString()}ml)`;
+
+      const grid = document.getElementById('water-glasses-grid');
+      let html = '';
+      for (let i = 1; i <= 8; i++) {
+        const filled = i <= waterCups;
+        html += `
+          <button type="button" onclick="setWater(${i})" class="p-2.5 rounded-2xl border flex flex-col items-center justify-center transition ${filled ? 'bg-mint border-forest text-forest' : 'bg-parchment/50 border-gray-200 text-gray-400'}">
+            <span class="text-lg">${filled ? '💧' : '🥛'}</span>
+            <span class="text-[11px] font-bold mt-0.5">${i} ${i === 1 ? 'Cup' : 'Cups'}</span>
+            <span class="text-[10px] opacity-80">(${i * 250}ml)</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+
+      // Caffeine limit adapts to mode (200mg for pregnancy, 400mg general)
+      const maxCaf = currentHealthMode === 'pregnancy' ? 200 : 400;
+      document.getElementById('caffeine-subtext').innerHTML = currentHealthMode === 'pregnancy'
+        ? `NHS Pregnancy Limit: Max <strong>200mg / day</strong>`
+        : `General Adult Guideline: Max <strong>400mg / day</strong>`;
+
+      const pct = Math.min(100, Math.round((dailyCaffeineMg / maxCaf) * 100));
+      const overLimit = dailyCaffeineMg > maxCaf;
+      document.getElementById('caffeine-badge').textContent = `${dailyCaffeineMg} / ${maxCaf} mg`;
+      document.getElementById('caffeine-badge').className = `px-3 py-1 rounded-full font-bold text-sm ${overLimit ? 'bg-crimson-light text-crimson' : 'bg-mint text-forest'}`;
+      const bar = document.getElementById('caffeine-bar');
+      bar.style.width = `${pct}%`;
+      bar.className = `h-full transition-all duration-300 ${overLimit ? 'bg-crimson' : 'bg-forest'}`;
+      document.getElementById('caffeine-warning').innerHTML = overLimit
+        ? `<span class="text-crimson font-bold">⚠️ Over ${maxCaf}mg daily limit! Switch to water or decaf.</span>`
+        : `Within daily range (${dailyCaffeineMg}mg of ${maxCaf}mg).`;
+    }
+
+    function setWater(cups) {
+      waterCups = cups;
+      renderWaterAndCaffeine();
+    }
+
+    function adjustWater(delta) {
+      waterCups = Math.max(0, Math.min(16, waterCups + delta));
+      renderWaterAndCaffeine();
+      if (delta > 0) showToast(`💧 Water logged: ${waterCups} Cups (${waterCups * 250}ml)`);
+    }
+
+    function addCaffeine(mg, label) {
+      dailyCaffeineMg += mg;
+      renderWaterAndCaffeine();
+      showToast(`Added ${label} (${dailyCaffeineMg}mg total today)`);
+    }
+
+    function resetCaffeine() {
+      dailyCaffeineMg = 0;
+      renderWaterAndCaffeine();
+    }
+
+    // =========================================================================
+    // 6. FULL MONTHLY MEAL CALENDAR (GREY COVER ON PAST MEALS vs FUTURE)
+    // =========================================================================
+    let showFullMonth = true;
+
+    // Dec 2026 Calendar Data (Today is Day 2 = Wed 2 Dec 2026)
+    const MONTHLY_MEAL_MAP = {
+      1: [{ time: '08:15', meal: 'Oat & Banana Pancakes' }, { time: '19:00', meal: 'Fresh Tomato Pasta' }],
+      2: [{ time: '08:30', meal: 'Berry & Spinach Smoothie' }, { time: '13:10', meal: 'Kale & Chickpea Salad' }],
+      3: [{ time: '08:30', meal: 'Spinach Tofu Scramble' }, { time: '19:00', meal: 'Crunchy Peanut Noodles' }],
+      4: [{ time: '19:00', meal: 'One-Pan Roasted Chicken' }],
+      5: [{ time: '13:00', meal: 'Jacket Potato & Tuna' }],
+      6: [{ time: '18:30', meal: 'Fresh Tomato Pasta' }],
+      8: [{ time: '08:15', meal: 'Oat & Banana Pancakes' }],
+      10: [{ time: '19:00', meal: 'Kale & Chickpea Salad' }],
+      12: [{ time: '19:00', meal: 'One-Pan Roasted Chicken' }],
+      15: [{ time: '18:45', meal: 'Crunchy Peanut Noodles' }]
+    };
+
+    let loggedCalendarMeals = [
+      { day: 'Tue 01 Dec (Past)', isPast: true, time: '08:15', meal: '2-Ingredient Oat & Banana Pancakes', hydration: '7 Cups (1,750ml)', note: 'Logged yesterday' },
+      { day: 'Tue 01 Dec (Past)', isPast: true, time: '19:05', meal: 'Wholewheat Pasta with Fresh Tomato Sauce', hydration: '7 Cups (1,750ml)', note: 'Logged yesterday' },
+      { day: 'Wed 02 Dec (Today)', isPast: false, time: '08:30', meal: '5-Minute Berry & Spinach Green Smoothie', hydration: '6 Cups (1,500ml)', note: 'Logged today' },
+      { day: 'Wed 02 Dec (Today)', isPast: false, time: '13:10', meal: 'Kale & Spinach Salad with Crunchy Chickpeas', hydration: '6 Cups (1,500ml)', note: 'Logged today' }
+    ];
+
+    function toggleFullMonthCalendar() {
+      showFullMonth = !showFullMonth;
+      const card = document.getElementById('full-month-calendar-card');
+      const btnText = document.getElementById('toggle-month-btn-text');
+      if (showFullMonth) {
+        card.classList.remove('hidden');
+        btnText.textContent = 'Hide Full Month Grid';
+      } else {
+        card.classList.add('hidden');
+        btnText.textContent = 'Open Full Month Calendar';
+      }
+    }
+
+    function renderFullMonthGrid() {
+      const grid = document.getElementById('full-month-grid');
+      // Dec 1, 2026 is a Tuesday (1 blank cell for Monday)
+      let cells = `<div class="hidden sm:block rounded-2xl bg-parchment/30 p-2"></div>`;
+      const todayNum = 2;
+
+      for (let d = 1; d <= 31; d++) {
+        const isPast = d < todayNum;
+        const isToday = d === todayNum;
+        const meals = MONTHLY_MEAL_MAP[d] || [];
+
+        // Slightly grey cover over past meals section vs crisp mint/white for future
+        let cellClasses = 'relative rounded-2xl p-2.5 min-h-[88px] border flex flex-col justify-between transition cursor-pointer ';
+        if (isPast) {
+          cellClasses += 'bg-stone-200/80 border-stone-300 text-stone-600';
+        } else if (isToday) {
+          cellClasses += 'bg-crimson-light/60 border-2 border-crimson text-gray-900 shadow-2xs';
+        } else {
+          cellClasses += 'bg-white hover:bg-mint/40 border-[#E5DEC9] text-gray-900';
+        }
+
+        cells += `
+          <div onclick="openDayScheduleModal(${d})" class="${cellClasses}">
+            <!-- Translucent Grey Cover Overlay on Past Days -->
+            ${isPast ? `<div class="absolute inset-0 rounded-2xl bg-stone-400/15 pointer-events-none"></div>` : ''}
+
+            <div class="flex items-center justify-between gap-1 relative z-10">
+              <span class="text-xs font-extrabold ${isToday ? 'text-crimson' : isPast ? 'text-stone-600' : 'text-gray-800'}">${d} Dec</span>
+              ${isPast ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-stone-300/90 text-stone-700">Past</span>` : ''}
+              ${isToday ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-crimson text-white">Today</span>` : ''}
+            </div>
+
+            <div class="space-y-1 mt-1.5 relative z-10">
+              ${meals.map(m => `
+                <div class="text-[10px] leading-tight px-1.5 py-1 rounded-lg truncate font-semibold ${isPast ? 'bg-stone-300/80 text-stone-700' : 'bg-mint text-forest'}">
+                  ${m.time} ${m.meal}
+                </div>
+              `).join('')}
+              ${meals.length === 0 && !isPast ? `<span class="text-[10px] text-gray-400 block">+ Plan meal</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = cells;
+    }
+
+    function openDayScheduleModal(dayNum) {
+      const isPast = dayNum < 2;
+      const meals = MONTHLY_MEAL_MAP[dayNum] || [];
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase ${isPast ? 'text-stone-500' : 'text-forest'}">${isPast ? 'Past Logged Day (Read-Only History)' : 'Upcoming Planned Day'}</span>
+              <h3 class="font-display text-xl font-bold text-gray-900">${dayNum} December 2026</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-parchment font-bold">✕</button>
+          </div>
+
+          <div class="space-y-2">
+            ${meals.length === 0 ? `<p class="text-xs text-gray-500">No meals scheduled for ${dayNum} Dec yet.</p>` : meals.map(m => `
+              <div class="p-3 rounded-2xl ${isPast ? 'bg-stone-200/70 text-stone-700' : 'bg-mint/60 text-forest'} text-xs font-bold flex justify-between">
+                <span>${m.meal}</span>
+                <span>⏰ ${m.time}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          ${!isPast ? `
+            <form onsubmit="addMealToCalendarDay(event, ${dayNum})" class="pt-2 border-t border-gray-100 flex flex-col sm:flex-row gap-2">
+              <select id="plan-meal-select" class="flex-1 px-3 py-2 rounded-xl bg-parchment border border-gray-200 text-xs font-semibold">
+                ${RECIPES.map(r => `<option value="${r.translations.en.title}">${r.translations.en.title}</option>`).join('')}
+              </select>
+              <input type="time" id="plan-meal-time" value="19:00" class="px-3 py-2 rounded-xl bg-parchment border border-gray-200 text-xs font-bold" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-bold">+ Add Plan</button>
+            </form>
+          ` : ''}
+        </div>
+      `);
+    }
+
+    function addMealToCalendarDay(e, dayNum) {
+      e.preventDefault();
+      const meal = document.getElementById('plan-meal-select').value;
+      const time = document.getElementById('plan-meal-time').value;
+      if (!MONTHLY_MEAL_MAP[dayNum]) MONTHLY_MEAL_MAP[dayNum] = [];
+      MONTHLY_MEAL_MAP[dayNum].push({ time, meal });
+      renderFullMonthGrid();
+      closeModal();
+      showToast(`🗓️ Scheduled "${meal}" on ${dayNum} Dec at ${time}!`);
+    }
+
+    function logMealToCalendar(recipeId) {
+      const recipe = RECIPES.find(r => r.id === recipeId);
+      if (!recipe) return;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      loggedCalendarMeals.push({
+        day: 'Wed 02 Dec (Today)',
+        isPast: false,
+        time: timeStr,
+        meal: recipe.translations.en.title,
+        hydration: `${waterCups} Cups (${waterCups * 250}ml)`,
+        note: `Logged from Meal Planner • ${currentServings} portion(s)`
+      });
+      MONTHLY_MEAL_MAP[2].push({ time: timeStr, meal: recipe.translations.en.title });
+      renderCalendar();
+      showToast(`🗓️ Logged "${recipe.translations.en.title}" at ${timeStr} to your Calendar!`);
+    }
+
+    function renderCalendar() {
+      renderFullMonthGrid();
+      const grid = document.getElementById('calendar-days-grid');
+      const grouped = {};
+      loggedCalendarMeals.forEach(entry => {
+        if (!grouped[entry.day]) grouped[entry.day] = [];
+        grouped[entry.day].push(entry);
+      });
+
+      grouped['Thu 03 Dec (Forecast)'] = [
+        { time: '08:30 (Planned)', meal: 'Tex-Mex Spinach & Tomato Tofu Scramble', hydration: 'Goal: 8 Cups (2,000ml)', note: 'Uses spinach before expiry (Start prep 08:15)', isForecast: true },
+        { time: '19:00 (Planned)', meal: 'Easy Crunchy Veggie Peanut Noodles', hydration: 'Goal: 8 Cups (2,000ml)', note: 'Start prep at 18:45 based on schedule', isForecast: true }
+      ];
+
+      grid.innerHTML = Object.entries(grouped).map(([day, entries]) => {
+        const isPast = day.includes('Past');
+        return `
+          <div class="rounded-2xl border p-4 space-y-3 ${isPast ? 'bg-stone-200/75 border-stone-300 opacity-85' : day.includes('Forecast') ? 'border-dashed border-forest bg-mint/30' : 'border-[#E5DEC9] bg-parchment/50'}">
+            <div class="flex items-center justify-between border-b border-gray-200/80 pb-2">
+              <h4 class="font-bold text-sm ${isPast ? 'text-stone-600' : 'text-gray-900'}">${day}</h4>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${isPast ? 'bg-stone-300 text-stone-700' : day.includes('Forecast') ? 'bg-forest text-white' : 'bg-white text-forest'}">
+                ${isPast ? 'Past' : day.includes('Forecast') ? 'Upcoming' : entries[0].hydration}
+              </span>
+            </div>
+            <div class="space-y-2.5">
+              ${entries.map(e => `
+                <div class="${isPast ? 'bg-stone-100/90 border-stone-300' : 'bg-white border-gray-100'} rounded-xl p-3 border shadow-2xs space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold ${isPast ? 'text-stone-600' : 'text-crimson'}">⏰ ${e.time}</span>
+                    <span class="text-[10px] font-bold ${isPast ? 'text-stone-600 bg-stone-200' : 'text-forest bg-mint'} px-2 py-0.5 rounded-full">${isPast ? 'Completed' : 'Planned / Logged'}</span>
+                  </div>
+                  <p class="text-xs font-bold ${isPast ? 'text-stone-700' : 'text-gray-900'}">${e.meal}</p>
+                  <p class="text-[11px] text-gray-500">${e.note}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. MODALS (Recipe Details, Pregnancy Guide, Clinician Summary)
+    // =========================================================================
+    function openModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      document.getElementById('modal-content').innerHTML = html;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function openRecipeModal(id) {
+      const r = RECIPES.find(x => x.id === id);
+      const t = r.translations[currentLang] || r.translations.en;
+      const revs = recipeReviews[id] || [];
+      const startAt = calculateStartCookingTime(r.prepMins);
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${RECIPE_THUMBNAILS[r.id] || ''}
+              <div>
+                <span class="text-xs font-bold text-forest bg-mint px-2.5 py-1 rounded-full">${r.source} • Prep ${r.prepMins}m (Start at ${startAt})</span>
+                <h3 class="font-display text-2xl font-bold text-gray-900 mt-1.5">${t.title}</h3>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-parchment text-gray-700 font-bold hover:bg-gray-200 shrink-0">✕</button>
+          </div>
+
+          <p class="text-sm text-gray-600">${t.desc}</p>
+
+          <div class="p-4 rounded-2xl bg-parchment space-y-2">
+            <h4 class="font-bold text-sm text-gray-900">Cooking Steps:</h4>
+            <ol class="list-decimal list-inside text-xs sm:text-sm text-gray-700 space-y-1.5">
+              ${t.steps.map(s => `<li>${s}</li>`).join('')}
+            </ol>
+          </div>
+
+          <div class="space-y-3 pt-2 border-t border-gray-100">
+            <h4 class="font-bold text-sm text-gray-900">Your Notes &amp; Recipe Reviews (${revs.length})</h4>
+            <div class="space-y-2 max-h-36 overflow-y-auto">
+              ${revs.map(rv => `
+                <div class="p-3 rounded-xl bg-mint/40 border border-forest/10 text-xs">
+                  <span class="text-amber-500 font-bold">${'★'.repeat(rv.rating)}</span>
+                  <p class="text-gray-700 mt-0.5">${rv.text}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <form onsubmit="submitRecipeReview(event, '${id}')" class="flex flex-col sm:flex-row gap-2">
+              <select id="rev-rating" class="px-3 py-2 rounded-xl bg-parchment border border-gray-200 text-xs font-bold">
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+              </select>
+              <input type="text" id="rev-text" required placeholder="Add a review..." class="flex-1 px-3 py-2 rounded-xl bg-parchment border border-gray-200 text-xs" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold">Post</button>
+            </form>
+          </div>
+        </div>
+      `);
+    }
+
+    function submitRecipeReview(e, id) {
+      e.preventDefault();
+      const rating = parseInt(document.getElementById('rev-rating').value, 10);
+      const text = document.getElementById('rev-text').value.trim();
+      if (!text) return;
+      if (!recipeReviews[id]) recipeReviews[id] = [];
+      recipeReviews[id].push({ rating, text });
+      renderRecipes();
+      openRecipeModal(id);
+      showToast('Review saved!');
+    }
+
+    function openPregnancyGuideModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-crimson">NHS Pregnancy Nutrition Guide</span>
+              <h3 class="font-display text-xl font-bold text-gray-900">Pregnancy Safe vs. Avoid Food Checker</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-parchment font-bold">✕</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-crimson-light/80 border border-crimson/25 space-y-2">
+              <p class="font-bold text-sm text-crimson">🚫 Foods to AVOID in Pregnancy</p>
+              <ul class="space-y-1.5 text-gray-800">
+                <li><strong>• Mould-ripened &amp; blue cheeses:</strong> Brie, Camembert, chèvre, Danish Blue (unless cooked steaming hot).</li>
+                <li><strong>• Liver &amp; all pâtés:</strong> Including vegetable pâté.</li>
+                <li><strong>• Raw/undercooked meat &amp; cold cured meats:</strong> Parma ham, salami, pepperoni.</li>
+                <li><strong>• High-mercury fish &amp; raw shellfish:</strong> Shark, swordfish, marlin, raw oysters.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-mint/80 border border-forest/25 space-y-2">
+              <p class="font-bold text-sm text-forest">✅ Safe &amp; Encouraged Choices</p>
+              <ul class="space-y-1.5 text-gray-800">
+                <li><strong>• Hard &amp; pasteurised cheeses:</strong> Cheddar, Parmesan, mozzarella, cottage cheese, natural yoghurt.</li>
+                <li><strong>• British Red Lion stamped eggs:</strong> Safe softly cooked; non-stamped eggs cooked solid.</li>
+                <li><strong>• Cooked oily fish (up to 2 portions/week):</strong> Salmon, mackerel, sardines.</li>
+                <li><strong>• Caffeine limit:</strong> Keep under <strong>200mg/day</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function openDoctorSummaryModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-forest">Nutrition &amp; Hydration Summary</span>
+              <h3 class="font-display text-xl font-bold text-gray-900">Meal Log, Hydration &amp; Wellness Report</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-parchment font-bold no-print">✕</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-parchment border border-[#DFD8C8] text-xs space-y-2">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-semibold">
+              <div><span class="text-gray-500 block">Profile Mode:</span> <span class="text-forest font-bold uppercase">${currentHealthMode}</span></div>
+              <div><span class="text-gray-500 block">Today's Water:</span> <span class="text-forest font-bold">${waterCups} Cups (${waterCups * 250}ml)</span></div>
+              <div><span class="text-gray-500 block">Today's Caffeine:</span> <span class="text-forest font-bold">${dailyCaffeineMg}mg</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-2 max-h-60 overflow-y-auto">
+            ${loggedCalendarMeals.map(m => `
+              <div class="p-2.5 rounded-xl bg-white border border-gray-200 flex items-center justify-between text-xs">
+                <div>
+                  <span class="font-bold text-gray-900">${m.day} • ${m.time}</span> — <span>${m.meal}</span>
+                  <p class="text-[11px] text-gray-500">${m.note}</p>
+                </div>
+                <span class="text-forest font-bold shrink-0">${m.hydration}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2 no-print">
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-forest text-white text-xs font-semibold">🖨️ Print / Save PDF</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION & TOAST HELPERS
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.desk-tab').forEach(btn => {
+        btn.className = 'desk-tab px-3.5 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-gray-700 hover:bg-mint';
+      });
+      const activeDesk = document.getElementById(`desk-tab-${tabId}`);
+      if (activeDesk) {
+        activeDesk.className = 'desk-tab px-3.5 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 bg-forest text-white shadow-sm';
+      }
+
+      document.querySelectorAll('.mob-tab').forEach(btn => {
+        btn.className = 'mob-tab flex flex-col items-center py-1.5 px-2.5 rounded-xl text-gray-500 font-medium text-[10px]';
+      });
+      const activeMob = document.getElementById(`mob-tab-${tabId}`);
+      if (activeMob) {
+        activeMob.className = 'mob-tab flex flex-col items-center py-1.5 px-2.5 rounded-xl text-forest bg-mint/70 font-bold text-[10px]';
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-forest text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-lg border border-white/15 pointer-events-auto transition-opacity duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 9. INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStorage();
+      renderExpiryCalendar();
+      selectMasterWellnessMode('off');
+      renderWaterAndCaffeine();
+      renderCalendar();
+    });
+  </script>
+</body>
+</html>
